@@ -1,0 +1,4 @@
+**/*.o
+**/libmy.a
+my_defender
+vgcore.*

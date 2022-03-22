@@ -1,0 +1,14 @@
+###
+SAVE NAME: New Game
+###
+SAVE NAME: my_save
+###
+SAVE NAME: flo_save
+###
+SAVE NAME: sam_save
+###
+SAVE NAME: julien_save
+###
+SAVE NAME: sergey_save
+
+

@@ -1,0 +1,70 @@
+/*
+** EPITECH PROJECT, 2022
+** rpg
+** File description:
+** main start menu
+*/
+
+#include "rpg.h"
+
+sfVector2f save_pos_text = {730, 450};
+sfVector2f scale_text = {2, 2};
+sfVector2f prev_posx = {350, 400};
+sfVector2f next_posx = {1300, 400};
+sfVector2f start_posx = {770, 600};
+
+void current_save_find(start_t *start)
+{
+    sfText_setScale(start->saves->saveText, scale_text);
+    sfText_setFont(start->saves->saveText, start->saves->fontsave);
+    sfText_setPosition(start->saves->saveText, save_pos_text);
+    start->saves->carac = my_strcmpn("SAVE NAME: ", start->saves->save_file, start->saves->carac);
+    for (int i = 0; start->saves->save_file[start->saves->carac] != '\n'; start->saves->carac++, i++) {
+        start->saves->current_save[i] = start->saves->save_file[start->saves->carac];
+    }
+    start->saves->carac++;
+    sfText_setString(start->saves->saveText, start->saves->current_save);
+}
+
+void init_save(start_t *start)
+{
+    int i = 0;
+    char buff[256];
+    int fd = open("assets/save.txt", O_RDONLY);
+
+    for (int j = 1; j != -1 && j != 0;) {
+        j = read(fd, buff, 256);
+        if (j != -1) {
+            i += j;
+        }
+    }
+    start->saves->save_file = malloc(sizeof(char) * (i + 1));
+    close(fd);
+    fd = open("assets/save.txt", O_RDONLY);
+    read(fd, start->saves->save_file, i);
+    start->saves->save_file[i] = '\0';
+    close(fd);
+    start->saves->saveText = sfText_create();
+    start->saves->fontsave = sfFont_createFromFile("assets/text.ttf");
+    start->saves->carac = 0;
+    current_save_find(start);
+}
+
+void is_button_pressed(start_t *start)
+{
+    sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(start->my_rpg);
+
+    memset(&start->saves->current_save, 0, sizeof(start->saves->current_save));
+    if (mouse_pos.x >= next_posx.x && mouse_pos.x <= next_posx.x + 240
+    && mouse_pos.y >= next_posx.y && mouse_pos.y <= next_posx.y + 160) {
+        start->saves->carac = my_strcmpn("SAVE NAME: ", start->saves->save_file, start->saves->carac);
+        for (int i = 0; start->saves->save_file[start->saves->carac] != '\n'; start->saves->carac++, i++)
+            start->saves->current_save[i] = start->saves->save_file[start->saves->carac];
+    }
+    sfText_setString(start->saves->saveText, start->saves->current_save);
+}
+
+void display_text_save(start_t *start)
+{
+    sfRenderWindow_drawText(start->my_rpg, start->saves->saveText, NULL);
+}

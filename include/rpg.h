@@ -1,0 +1,38 @@
+/*
+** EPITECH PROJECT, 2021
+** mystruct
+** File description:
+** struct init
+*/
+
+#include <SFML/Audio.h>
+#include <SFML/Window.h>
+#include <SFML/System.h>
+#include <SFML/Graphics.h>
+#include <fcntl.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <math.h>
+#include <stdbool.h>
+#include "../lib/my/my.h"
+#include "struct.h"
+#include <string.h>
+
+#ifndef _DEFENDER_
+    #define _DEFENDER_
+    #define EXIT_HELPER 0
+    void manage_event(start_t *start);
+    void init_start(start_t *start);
+    void handle_start_menu(start_t *start);
+    void create_sprite(char *path, sfSprite **sprite, sfTexture **texture,
+        sfVector2f *basepos);
+    void do_parralax_cloud_bird(start_t *start);
+    void do_moove_bird(start_t *start);
+    void button_display(start_t *start);
+    void init_save(start_t *start);
+    void display_text_save(start_t *start);
+    void is_button_pressed(start_t *start);
+#endif
