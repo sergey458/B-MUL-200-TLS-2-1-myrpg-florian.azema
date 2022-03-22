@@ -35,4 +35,5 @@
     void init_save(start_t *start);
     void display_text_save(start_t *start);
     void is_button_pressed(start_t *start);
+    int my_strcmpd(char const *s1, char const *s2, int i, int k);
 #endif

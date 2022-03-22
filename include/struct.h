@@ -22,6 +22,7 @@
         sfFont *fontsave;
         char current_save[256];
         int carac;
+        int file_length;
     } saves_t;
     typedef struct birds_s {
         float bird_s;

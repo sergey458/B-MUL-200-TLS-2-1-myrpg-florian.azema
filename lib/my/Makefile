@@ -43,6 +43,7 @@ SRC 	=	./my_atoi.c					\
 			./printf/my_printf.c		\
 			./my_strcmp.c				\
 			./my_itoa.c					\
+			./my_strcmpd.c				\
 
 HDR	=	my.h
 
