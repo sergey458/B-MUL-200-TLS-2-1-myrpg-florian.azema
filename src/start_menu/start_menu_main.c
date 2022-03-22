@@ -79,6 +79,6 @@ void handle_start_menu(start_t *start)
         sfRenderWindow_drawSprite(start->my_rpg, start->menu_background, NULL);
         do_parralax_cloud_bird(start);
         button_display(start);
-        display_text_save(start);
+        sfRenderWindow_drawText(start->my_rpg, start->saves->saveText, NULL);
     }
 }

@@ -50,21 +50,36 @@ void init_save(start_t *start)
     current_save_find(start);
 }
 
+void is_start_prev_pressed(start_t *start)
+{
+    sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(start->my_rpg);
+
+    if (mouse_pos.x >= start_posx.x && mouse_pos.x <= start_posx.x + 360
+    && mouse_pos.y >= start_posx.y && mouse_pos.y <= start_posx.y + 340) {
+        start->scene = START_GAME;
+    }
+    if (mouse_pos.x >= prev_posx.x && mouse_pos.x <= prev_posx.x + 240
+    && mouse_pos.y >= prev_posx.y && mouse_pos.y <= prev_posx.y + 160) {
+        printf("à faire !\n");
+    }
+}
+
 void is_button_pressed(start_t *start)
 {
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(start->my_rpg);
 
-    memset(&start->saves->current_save, 0, sizeof(start->saves->current_save));
     if (mouse_pos.x >= next_posx.x && mouse_pos.x <= next_posx.x + 240
     && mouse_pos.y >= next_posx.y && mouse_pos.y <= next_posx.y + 160) {
+        memset(&start->saves->current_save, 0, sizeof(start->saves->current_save));
         start->saves->carac = my_strcmpn("SAVE NAME: ", start->saves->save_file, start->saves->carac);
-        for (int i = 0; start->saves->save_file[start->saves->carac] != '\n'; start->saves->carac++, i++)
+        for (int i = 0; start->saves->save_file[start->saves->carac] != '\n' && 
+        start->saves->carac != -1; start->saves->carac++, i++)
             start->saves->current_save[i] = start->saves->save_file[start->saves->carac];
+        if (start->saves->carac == -1) {
+            start->saves->carac = 0;
+            is_button_pressed(start);
+        }
+        sfText_setString(start->saves->saveText, start->saves->current_save);
     }
-    sfText_setString(start->saves->saveText, start->saves->current_save);
-}
-
-void display_text_save(start_t *start)
-{
-    sfRenderWindow_drawText(start->my_rpg, start->saves->saveText, NULL);
+    is_start_prev_pressed(start);
 }

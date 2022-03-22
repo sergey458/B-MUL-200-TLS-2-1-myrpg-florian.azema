@@ -68,7 +68,7 @@ int my_strcmpn(char const *s1, char const *s2, int i)
         if (strcm->is_good == 1)
             break;
     }
-    if (strcm->is_good = 1)
+    if (strcm->is_good == 1)
         return strcm->i;
     else
         return -1;

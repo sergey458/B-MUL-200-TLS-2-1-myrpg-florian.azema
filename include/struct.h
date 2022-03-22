@@ -11,14 +11,10 @@
 #include <SFML/Graphics.h>
 
 #ifndef __MY_STRUCT__
-    #define __MY_STRUCT__
-    enum buttons_on {
-        PREV,
-        NEXT,
-        START,
-    };
+    #define __MY_STRUCT__$
     enum game_scene_s {
         START_MENU,
+        START_GAME,
     };
     typedef struct saves_s {
         char *save_file;
@@ -45,7 +41,6 @@
         float cloud_s;
     } clouds_t;
     typedef struct buttons_s {
-        enum buttons_on mouse_on;
         sfSprite *button_start;
         sfIntRect button_rect;
         sfTexture *texture_button_start;

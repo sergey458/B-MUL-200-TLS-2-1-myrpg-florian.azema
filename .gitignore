@@ -1,4 +1,4 @@
 **/*.o
 **/libmy.a
-my_defender
+my_rpg
 vgcore.*

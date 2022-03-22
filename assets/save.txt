@@ -1,14 +1,17 @@
-###
 SAVE NAME: New Game
-###
+DATA
+DATA
+DATA
+DATA
 SAVE NAME: my_save
-###
+DATA
+DATA
 SAVE NAME: flo_save
-###
+DATA
+DATA
 SAVE NAME: sam_save
-###
+DATA
+DATA
 SAVE NAME: julien_save
-###
+DATA
 SAVE NAME: sergey_save
-
-
