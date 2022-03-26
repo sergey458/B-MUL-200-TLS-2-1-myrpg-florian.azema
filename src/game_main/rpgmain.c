@@ -24,12 +24,14 @@ sfVector2f *basepos)
 void my_rpg(void)
 {
     start_t *start = malloc(sizeof(start_t));
+    game_t *game = malloc(sizeof(game_t));
 
     init_start(start);
     while (sfRenderWindow_isOpen(start->my_rpg)) {
-        sfRenderWindow_clear(start->my_rpg, sfBlack);
-        handle_start_menu(start);
+        sfRenderWindow_clear(start->my_rpg, sfColor_fromRGB(242, 134, 123));
         manage_event(start);
+        handle_start_menu(start);
+        game_launch(game, start);
         sfRenderWindow_display(start->my_rpg);
     }
 }

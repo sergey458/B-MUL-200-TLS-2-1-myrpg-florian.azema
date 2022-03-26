@@ -36,4 +36,8 @@
     void display_text_save(start_t *start);
     void is_button_pressed(start_t *start);
     int my_strcmpd(char const *s1, char const *s2, int i, int k);
+    void manage_key (sfKeyCode code, char *str);
+    void start_save_display(start_t *start);
+    void glow_start(start_t *start);
+    void is_new_game(start_t *start);
 #endif

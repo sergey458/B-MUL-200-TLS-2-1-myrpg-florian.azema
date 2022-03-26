@@ -1,5 +1,6 @@
 {
     "files.associations": {
-        "my_strcmpd": "c"
+        "my_strcmpd": "c",
+        "stat.h": "c"
     }
 }

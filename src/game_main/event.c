@@ -13,8 +13,16 @@ void manage_event(start_t *start)
     memset(&event, 0, sizeof(sfEvent));
 
     while (sfRenderWindow_pollEvent(start->my_rpg, &event)) {
-        if (event.type == sfEvtMouseButtonPressed && start->scene == START_MENU)
+        if ((event.type == sfEvtMouseButtonPressed || event.type == sfEvtKeyPressed)
+        && start->scene == START_MENU)
             is_button_pressed(start);
+        if ((event.type == sfEvtKeyPressed || event.type == sfEvtMouseButtonPressed)
+        && start->scene == NEW_GAME_NAME && my_strcmp("Enter Name", start->saves->current_save) != 0) {
+            is_new_game(start);
+        }
+        if (event.type == sfEvtKeyPressed && start->scene == NEW_GAME_NAME) {
+            manage_key(event.key.code, start->saves->current_save);
+            sfText_setString(start->saves->saveText, start->saves->current_save);
+        }
     }
-
 }

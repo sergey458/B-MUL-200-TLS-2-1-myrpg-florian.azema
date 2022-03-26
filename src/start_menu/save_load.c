@@ -51,16 +51,30 @@ void init_save(start_t *start)
     current_save_find(start);
 }
 
+void start_game(start_t *start)
+{
+    if (my_strcmp("New Game", start->saves->current_save) == 0) {
+        memset(&start->saves->current_save, 0, sizeof(start->saves->current_save));
+        my_strcpy(start->saves->current_save, "Enter Name");
+        start->scene = NEW_GAME_NAME;
+        sfText_setString(start->saves->saveText, start->saves->current_save);
+    } else {
+        start->scene = START_GAME;
+    }
+}
+
 void is_start_prev_pressed(start_t *start)
 {
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(start->my_rpg);
 
-    if (mouse_pos.x >= start_posx.x && mouse_pos.x <= start_posx.x + 360
-    && mouse_pos.y >= start_posx.y && mouse_pos.y <= start_posx.y + 340) {
-        start->scene = START_GAME;
+    if ((mouse_pos.x >= start_posx.x && mouse_pos.x <= start_posx.x + 360
+    && mouse_pos.y >= start_posx.y && mouse_pos.y <= start_posx.y + 340
+    && sfMouse_isButtonPressed(sfMouseLeft) == sfTrue) || sfKeyboard_isKeyPressed(sfKeyEnter) == sfTrue) {
+        start_game(start);
     }
-    if (mouse_pos.x >= prev_posx.x && mouse_pos.x <= prev_posx.x + 240
-    && mouse_pos.y >= prev_posx.y && mouse_pos.y <= prev_posx.y + 160) {
+    if ((mouse_pos.x >= prev_posx.x && mouse_pos.x <= prev_posx.x + 240
+    && mouse_pos.y >= prev_posx.y && mouse_pos.y <= prev_posx.y + 160 &&
+    sfMouse_isButtonPressed(sfMouseLeft) == sfTrue) || sfKeyboard_isKeyPressed(sfKeyLeft) == sfTrue) {
         memset(&start->saves->current_save, 0, sizeof(start->saves->current_save));
         start->saves->carac = my_strcmpd("SAVE NAME:", start->saves->save_file, start->saves->carac, start->saves->file_length); 
         start->saves->carac = my_strcmpd("SAVE NAME:", start->saves->save_file, start->saves->carac, start->saves->file_length) + 10; 
@@ -75,8 +89,9 @@ void is_button_pressed(start_t *start)
 {
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(start->my_rpg);
 
-    if (mouse_pos.x >= next_posx.x && mouse_pos.x <= next_posx.x + 240
-    && mouse_pos.y >= next_posx.y && mouse_pos.y <= next_posx.y + 160) {
+    if ((mouse_pos.x >= next_posx.x && mouse_pos.x <= next_posx.x + 240
+    && mouse_pos.y >= next_posx.y && mouse_pos.y <= next_posx.y + 160 && 
+    sfMouse_isButtonPressed(sfMouseLeft) == sfTrue) || sfKeyboard_isKeyPressed(sfKeyRight) == sfTrue) {
         memset(&start->saves->current_save, 0, sizeof(start->saves->current_save));
         start->saves->carac = my_strcmpn("SAVE NAME:", start->saves->save_file, start->saves->carac);
         for (int i = 0; start->saves->save_file[start->saves->carac] != '\n' && 

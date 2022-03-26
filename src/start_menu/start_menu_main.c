@@ -81,4 +81,15 @@ void handle_start_menu(start_t *start)
         button_display(start);
         sfRenderWindow_drawText(start->my_rpg, start->saves->saveText, NULL);
     }
+    if (start->scene == NEW_GAME_START) {
+        sfRenderWindow_drawSprite(start->my_rpg, start->menu_background, NULL);
+        do_parralax_cloud_bird(start);
+    }
+    if (start->scene == NEW_GAME_NAME) {
+        sfRenderWindow_drawSprite(start->my_rpg, start->menu_background, NULL);
+        do_parralax_cloud_bird(start);
+        start_save_display(start);
+        glow_start(start);
+        sfRenderWindow_drawText(start->my_rpg, start->saves->saveText, NULL);
+    }
 }
