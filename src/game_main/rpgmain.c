@@ -29,7 +29,7 @@ void my_rpg(void)
     init_start(start);
     while (sfRenderWindow_isOpen(start->my_rpg)) {
         sfRenderWindow_clear(start->my_rpg, sfColor_fromRGB(242, 134, 123));
-        manage_event(start);
+        manage_event(start, game);
         handle_start_menu(start);
         game_launch(game, start);
         sfRenderWindow_display(start->my_rpg);

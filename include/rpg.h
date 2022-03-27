@@ -24,7 +24,7 @@
 #ifndef _DEFENDER_
     #define _DEFENDER_
     #define EXIT_HELPER 0
-    void manage_event(start_t *start);
+    void manage_event(start_t *start, game_t *game);
     void init_start(start_t *start);
     void handle_start_menu(start_t *start);
     void create_sprite(char *path, sfSprite **sprite, sfTexture **texture,

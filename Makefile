@@ -24,6 +24,7 @@ SRC	=	src/game_main/rpgmain.c	\
 		src/start_menu/keyboard_str.c	\
 		src/start_menu/new_game_name.c	\
 		src/start_game/launch_game.c	\
+		src/start_game/choose_name.c	\
 
 OBJ	=	$(SRC:.c=.o)
 

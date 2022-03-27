@@ -7,7 +7,7 @@
 
 #include "rpg.h"
 
-void manage_event(start_t *start)
+void manage_event(start_t *start, game_t *game)
 {
     sfEvent event;
     memset(&event, 0, sizeof(sfEvent));
@@ -19,6 +19,9 @@ void manage_event(start_t *start)
         if ((event.type == sfEvtKeyPressed || event.type == sfEvtMouseButtonPressed)
         && start->scene == NEW_GAME_NAME && my_strcmp("Enter Name", start->saves->current_save) != 0) {
             is_new_game(start);
+        }
+        if (event.type == sfEvtKeyPressed && game->status == NAME) {
+            manage_key(event.key.code, game->name);
         }
         if (event.type == sfEvtKeyPressed && start->scene == NEW_GAME_NAME) {
             manage_key(event.key.code, start->saves->current_save);

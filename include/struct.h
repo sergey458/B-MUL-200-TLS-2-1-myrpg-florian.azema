@@ -22,6 +22,7 @@
         PROF,
         GENDER,
         NAME,
+        START_AVENTURE,
     };
     typedef struct saves_s {
         char *save_file;
@@ -72,6 +73,7 @@
         sfTexture *texture_text_box;
         sfSprite *text_box;
         sfText *prestext;
+        sfText *name_text;
         sfFont *pokefont;
         int load;
         int sexe_perso;
@@ -79,6 +81,7 @@
         int persoleft;
         float text_s;
         int count;
+        char name[15];
         sfClock *text_c;
         sfTime text_t;
         sfClock *perso_c;

@@ -18,6 +18,7 @@ sfVector2f shen_pos = {800, 50};
 sfVector2f offset = {300, 300};
 sfColor opacity = {255, 255, 255, 125};
 sfColor opacity_base = {255, 255, 255, 255};
+sfVector2f text_pos_set_str = {820, 455};
 
 void text_display(game_t *game, start_t *start)
 {
@@ -33,7 +34,7 @@ void text_display(game_t *game, start_t *start)
             sfText_setString(game->prestext, game->stock);
         }
     }
-    if (game->display[game->text_char] == '#' && sfKeyboard_isKeyPressed(sfKeyA) == sfTrue)
+    if (game->display[game->text_char] == '#' && (sfKeyboard_isKeyPressed(sfKeyA) == sfTrue))
     {
         game->count = 0;
         memset(&game->stock, 0, sizeof(game->stock));
@@ -72,8 +73,12 @@ void init_game(game_t *game)
 Mais tout le monde m'appelle professeur nico#Avant de commencer, c'est le debut d'une aventure,\n\
 Si tu as besoin de conseils, je suis tout a fait apte\na t'en donner !#Assez parlez de moi, parlons\
  un peu de toi :\nEs tu un garcon ? \n ou bien une fille ?# Daccord je vois vu ta tete j'aurais cru l'inverse\n\
-bon dit moi c'est quoi ton petit nom ?@");
-
+bon dit moi c'est quoi ton petit nom ?\n appuie sur entree pour valider@ Ok je vois tes parents ne t'aimes pas\n\
+pour que tu portes un nom aussi pourris\n Bref l'aventure t'attend bonne chance !");
+    game->name_text = sfText_create();
+    sfText_setFont(game->name_text, game->pokefont);
+    sfText_setPosition(game->name_text, text_pos_set_str);
+    sfText_setColor(game->name_text, sfBlack);
     sfSprite_setScale(game->perso, perso_scale);
 }
 
@@ -131,6 +136,9 @@ void game_launch(game_t *game, start_t *start)
             sfRenderWindow_drawSprite(start->my_rpg, game->chen, NULL);
         } if (game->status == GENDER) {
             display_girl_boy(game, start);
+        }
+        if (game->status == NAME) {
+            choose_name(start, game);
         }
         sfRenderWindow_drawSprite(start->my_rpg, game->text_box, NULL);
         text_display(game, start);
