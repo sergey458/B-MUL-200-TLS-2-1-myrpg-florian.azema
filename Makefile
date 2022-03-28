@@ -21,6 +21,7 @@ SRC	=	src/game_main/rpgmain.c	\
 		src/start_menu/anim_start.c	\
 		src/start_menu/button_display_start.c	\
 		src/start_menu/save_load.c	\
+		src/start_menu/sound.c	\
 		src/start_menu/keyboard_str.c	\
 		src/start_menu/new_game_name.c	\
 		src/start_game/launch_game.c	\

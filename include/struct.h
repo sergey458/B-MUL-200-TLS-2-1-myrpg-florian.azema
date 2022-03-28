@@ -53,6 +53,8 @@
         sfSprite *button_start;
         sfIntRect button_rect;
         sfTexture *texture_button_start;
+        sfSound *sound;
+        sfSoundBuffer *soundbuffer;
     } buttons_t;
     typedef struct start_s {
         enum game_scene_s scene;

@@ -52,6 +52,7 @@ void create_scene_start(start_t *start)
     &start->buttons->texture_button_start, NULL);
     bird_pos_set(start);
     sfSprite_setScale(start->buttons->button_start, scale_button);
+    gen_sound(start->buttons);
     start->clouds->cloud_c = sfClock_create();
     start->birds->bird_c = sfClock_create();
     start->clouds->cloud_s = 0;
