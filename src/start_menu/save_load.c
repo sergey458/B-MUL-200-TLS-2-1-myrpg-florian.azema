@@ -77,9 +77,9 @@ void is_start_prev_pressed(start_t *start)
     && mouse_pos.y >= prev_posx.y && mouse_pos.y <= prev_posx.y + 160 &&
     sfMouse_isButtonPressed(sfMouseLeft) == sfTrue) || sfKeyboard_isKeyPressed(sfKeyLeft) == sfTrue) {
         memset(&start->saves->current_save, 0, sizeof(start->saves->current_save));
-        start->saves->carac = my_strcmpd("SAVE NAME:", start->saves->save_file, start->saves->carac, start->saves->file_length); 
-        start->saves->carac = my_strcmpd("SAVE NAME:", start->saves->save_file, start->saves->carac, start->saves->file_length) + 10; 
-        for (int i = 0; start->saves->save_file[start->saves->carac] != '\n' && 
+        start->saves->carac = my_strcmpd("SAVE NAME:", start->saves->save_file, start->saves->carac, start->saves->file_length);
+        start->saves->carac = my_strcmpd("SAVE NAME:", start->saves->save_file, start->saves->carac, start->saves->file_length) + 10;
+        for (int i = 0; start->saves->save_file[start->saves->carac] != '\n' &&
         start->saves->carac != -1; start->saves->carac++, i++)
             start->saves->current_save[i] = start->saves->save_file[start->saves->carac];
         sfSound_play(start->buttons->sound);
@@ -92,12 +92,12 @@ void is_button_pressed(start_t *start)
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(start->my_rpg);
 
     if ((mouse_pos.x >= next_posx.x && mouse_pos.x <= next_posx.x + 240
-    && mouse_pos.y >= next_posx.y && mouse_pos.y <= next_posx.y + 160 && 
+    && mouse_pos.y >= next_posx.y && mouse_pos.y <= next_posx.y + 160 &&
     sfMouse_isButtonPressed(sfMouseLeft) == sfTrue) || sfKeyboard_isKeyPressed(sfKeyRight) == sfTrue) {
         sfSound_play(start->buttons->sound);
         memset(&start->saves->current_save, 0, sizeof(start->saves->current_save));
         start->saves->carac = my_strcmpn("SAVE NAME:", start->saves->save_file, start->saves->carac);
-        for (int i = 0; start->saves->save_file[start->saves->carac] != '\n' && 
+        for (int i = 0; start->saves->save_file[start->saves->carac] != '\n' &&
         start->saves->carac != -1; start->saves->carac++, i++)
             start->saves->current_save[i] = start->saves->save_file[start->saves->carac];
         if (start->saves->carac == -1) {

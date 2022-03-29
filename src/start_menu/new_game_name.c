@@ -18,5 +18,7 @@ void is_new_game(start_t *start)
     && sfMouse_isButtonPressed(sfMouseLeft) == sfTrue && start->scene == NEW_GAME_NAME)
     || (sfKeyboard_isKeyPressed(sfKeyEnter) == sfTrue && start->scene == NEW_GAME_NAME)) {
         start->scene = NEW_GAME_START;
+        sfSound_play(start->buttons->sound);
     }
+
 }
