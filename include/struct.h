@@ -17,6 +17,7 @@
         START_GAME,
         NEW_GAME_NAME,
         NEW_GAME_START,
+        WORLD,
     };
     enum start_status_s {
         PROF,
@@ -83,6 +84,7 @@
         int persoleft;
         float text_s;
         int count;
+        int stats;
         char name[15];
         sfClock *text_c;
         sfTime text_t;

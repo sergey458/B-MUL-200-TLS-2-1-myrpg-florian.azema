@@ -2,6 +2,7 @@
     "files.associations": {
         "my_strcmpd": "c",
         "stat.h": "c",
-        "typeinfo": "c"
+        "typeinfo": "c",
+        "rpg.h": "c"
     }
 }

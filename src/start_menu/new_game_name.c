@@ -20,5 +20,4 @@ void is_new_game(start_t *start)
         start->scene = NEW_GAME_START;
         sfSound_play(start->buttons->sound);
     }
-
 }

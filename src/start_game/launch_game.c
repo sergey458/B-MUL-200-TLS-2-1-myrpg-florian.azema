@@ -8,18 +8,16 @@
 #include "rpg.h"
 
 static const sfVector2f text_pos = {160, 810};
-static const sfVector2f pos_text_box = {0, 680};
 static const sfVector2f scale_text_s = {1.3, 1.3};
 static const sfVector2f boy_pos = {550, 150};
 static const sfVector2f girl_pos = {1100, 160};
 static const sfVector2f perso_scale = {2, 2};
-static const sfVector2f chen_scale = {1.6, 1.6};
-static const sfVector2f shen_pos = {800, 50};
+static const sfVector2f chen_scale = {1.8, 1.8};
 static const sfColor opacity = {255, 255, 255, 125};
 static const sfColor opacity_base = {255, 255, 255, 255};
 static const sfVector2f text_pos_set_str = {820, 455};
-static const char start_text[] = "Bonjour !\nc'est un Plaisir de te rencontrer, mon nom est Nico\n\
-Mais tout le monde m'appelle professeur nico#Avant de commencer, c'est le debut d'une aventure\n\
+static const char start_text[] = "Bonjour !\nc'est un Plaisir de te rencontrer, mon nom est jhon\n\
+Mais tout le monde m'appelle professeur #Avant de commencer, c'est le debut d'une aventure\n\
 Si tu as besoin de conseils, je suis tout a fait apte\na t'en donner !#Assez parlez de moi, parlons\
  un peu de toi :\nEs tu un garcon ? \n ou bien une fille ?# Daccord je vois vu ta tete j'aurais cru l'inverse\n\
 bon dit moi c'est quoi ton petit nom ?\n appuie sur entree pour valider@ Ok je vois tes parents ne t'aimes pas\n\
@@ -44,11 +42,14 @@ void text_display(game_t *game, start_t *start)
         game->count = 0;
         memset(&game->stock, 0, sizeof(game->stock));
         game->text_char++;
+        if (game->text_char >= 400) {
+            start->scene = WORLD;
+        }
     }
-    if (game->text_char == 230) {
+    if (game->text_char == 226) {
         game->status = GENDER;
     }
-    if (game->text_char == 316) {
+    if (game->text_char == 310) {
         game->status = NAME;
     }
     sfText_setColor(game->prestext, sfBlack);
@@ -57,7 +58,10 @@ void text_display(game_t *game, start_t *start)
 
 void init_game_start(game_t *game)
 {
-    game->sexe_perso = 1;
+    sfVector2f pos_text_box = {0, 680};
+    sfVector2f shen_pos = {800, 50};
+
+    game->sexe_perso = 0;
     game->status = PROF;
     game->text_c = sfClock_create();
     game->prestext = sfText_create();
@@ -95,7 +99,7 @@ void girl_set(game_t *game, start_t *start)
     sfRenderWindow_drawSprite(start->my_rpg, game->perso, NULL);
 }
 
-void display_boy(game_t *game, start_t *start)
+void display_boy(game_t *game)
 {
     if (game->perso_s >= 0.2) {
         if (game->persorect.left >= 600)
@@ -104,12 +108,12 @@ void display_boy(game_t *game, start_t *start)
         sfClock_restart(game->perso_c);
     }
     if (sfKeyboard_isKeyPressed(sfKeyLeft) == sfTrue) {
-        game->sexe_perso = 1;
+        game->sexe_perso = 0;
     }
     if (sfKeyboard_isKeyPressed(sfKeyRight) == sfTrue) {
-        game->sexe_perso = 2;
+        game->sexe_perso = 510;
     }
-    if (game->sexe_perso == 2) {
+    if (game->sexe_perso == 510) {
         sfSprite_setColor(game->perso, opacity);
     } else {
         sfSprite_setColor(game->perso, opacity_base);
@@ -118,7 +122,7 @@ void display_boy(game_t *game, start_t *start)
 
 void display_girl_boy(game_t *game, start_t *start)
 {
-    display_boy(game, start);
+    display_boy(game);
     game->perso_t = sfClock_getElapsedTime(game->perso_c);
     game->perso_s = game->perso_t.microseconds / 1000000.0;
     game->persorect.height = 260;
@@ -127,7 +131,7 @@ void display_girl_boy(game_t *game, start_t *start)
     sfSprite_setPosition(game->perso, boy_pos);
     sfSprite_setTextureRect(game->perso, game->persorect);
     sfRenderWindow_drawSprite(start->my_rpg, game->perso, NULL);
-    if (game->sexe_perso == 1) {
+    if (game->sexe_perso == 0) {
         sfSprite_setColor(game->perso, opacity);
     } else {
         sfSprite_setColor(game->perso, opacity_base);

@@ -15,17 +15,18 @@ CFLAGS = -Wextra -Wall -Iinclude
 LDFLAGS	=	-L./ -lmy -lcsfml-graphics -lcsfml-window	\
 			-lcsfml-audio -lcsfml-system -lm
 
-SRC	=	src/game_main/rpgmain.c	\
-		src/game_main/event.c	\
-		src/start_menu/start_menu_main.c	\
+SRC	=	src/game_main/event.c	\
+		src/game_main/rpgmain.c	\
+		src/start_game/anim_perso.c	\
+		src/start_game/choose_name.c	\
+		src/start_game/launch_game.c	\
 		src/start_menu/anim_start.c	\
 		src/start_menu/button_display_start.c	\
-		src/start_menu/save_load.c	\
-		src/start_menu/sound.c	\
 		src/start_menu/keyboard_str.c	\
 		src/start_menu/new_game_name.c	\
-		src/start_game/launch_game.c	\
-		src/start_game/choose_name.c	\
+		src/start_menu/save_load.c	\
+		src/start_menu/sound.c	\
+		src/start_menu/start_menu_main.c	\
 
 OBJ	=	$(SRC:.c=.o)
 

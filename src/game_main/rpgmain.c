@@ -32,6 +32,7 @@ void my_rpg(void)
         manage_event(start, game);
         handle_start_menu(start);
         game_launch(game, start);
+        draw_perso(game, start);
         sfRenderWindow_display(start->my_rpg);
     }
 }

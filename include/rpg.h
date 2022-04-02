@@ -41,4 +41,7 @@
     void glow_start(start_t *start);
     void is_new_game(start_t *start);
     void gen_sound(buttons_t *button);
+    void game_launch(game_t *game, start_t *start);
+    void draw_perso(game_t *game, start_t *start);
+    void choose_name(start_t *start, game_t *game);
 #endif
