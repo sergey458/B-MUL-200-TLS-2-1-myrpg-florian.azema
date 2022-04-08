@@ -25,6 +25,9 @@
         NAME,
         START_AVENTURE,
     };
+    enum map_pos_s {
+        HOUSE_START,
+    };
     typedef struct saves_s {
         char *save_file;
         sfText *saveText;
@@ -73,8 +76,11 @@
         sfSprite *chen;
         sfTexture *texture_chen;
         sfIntRect persorect;
+        sfIntRect insiderect;
         sfTexture *texture_text_box;
         sfSprite *text_box;
+        sfTexture *texture_inside;
+        sfSprite *inside;
         sfText *prestext;
         sfText *name_text;
         sfFont *pokefont;
@@ -84,6 +90,8 @@
         int persoleft;
         float text_s;
         int count;
+        int pos_x;
+        int pos_y;
         int stats;
         char name[15];
         sfClock *text_c;
@@ -91,8 +99,10 @@
         sfClock *perso_c;
         sfTime perso_t;
         float perso_s;
+        int is_anim;
         char display[2048];
         char stock[2048];
         enum start_status_s status;
+        enum map_pos_s map;
     } game_t;
 #endif

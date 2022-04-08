@@ -20,6 +20,7 @@ SRC	=	src/game_main/event.c	\
 		src/start_game/anim_perso.c	\
 		src/start_game/choose_name.c	\
 		src/start_game/launch_game.c	\
+		src/start_game/draw_map.c	\
 		src/start_menu/anim_start.c	\
 		src/start_menu/button_display_start.c	\
 		src/start_menu/keyboard_str.c	\
