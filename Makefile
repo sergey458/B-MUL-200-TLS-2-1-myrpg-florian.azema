@@ -28,6 +28,7 @@ SRC	=	src/game_main/event.c	\
 		src/start_menu/save_load.c	\
 		src/start_menu/sound.c	\
 		src/start_menu/start_menu_main.c	\
+		src/str_manip.c \
 
 OBJ	=	$(SRC:.c=.o)
 

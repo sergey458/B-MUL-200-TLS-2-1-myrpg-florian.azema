@@ -12,7 +12,7 @@ void my_putchar(char c);
 
 int nonalpha(char c)
 {
-    if (c > 47 && c < 58 || c > 64 && c < 91 || c > 96 && c < 123) {
+    if ((c >= 32 && c <= 126 && c != 64) || c == '\n') {
         return (0);
     } else {
         return (1);
@@ -62,7 +62,6 @@ char **fill_tab(char const *str, char **tab)
             k = 0;
         } else {
             tab[j][k] = str[i];
-            my_putchar(tab[j][k]);
             i++;
             k++;
         }

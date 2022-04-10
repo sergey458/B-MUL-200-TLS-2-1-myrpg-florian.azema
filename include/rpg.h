@@ -44,4 +44,5 @@
     void game_launch(game_t *game, start_t *start);
     void draw_perso(game_t *game, start_t *start);
     void choose_name(start_t *start, game_t *game);
+    int fill_strtab(char **array);
 #endif
