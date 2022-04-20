@@ -7,11 +7,86 @@
 
 #include "rpg.h"
 
-static const sfVector2f midle_screen = {920, 480};
-static const sfVector2f scale_game = {1.4, 1.4};
+static const sfVector2f midle_screen = {950, 480};
+static const sfVector2f scale_game = {1, 1};
 static const sfColor no_opacity = {255, 255, 255, 255};
+static const char hitbox_house[40][60] = {
+    {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOXXXXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOXXXXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOXXXXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOXXXXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOXXXXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOOXOOXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOOXOOXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOOXOOXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOOXOOXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOXXXXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOXXXXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOXXXXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOXXXXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOXXXXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOXXXXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOXXXXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOXXXXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOOOOOOOOOOOXXXOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOOOOOOOOOOOXXXOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOOOOOOOOOOOAAAOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
+};
 
-void init_world(game_t *game)
+static const char hitbox_city[40][80] = {
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXOOOOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXOOOOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXAOOOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+    {"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},
+};
+
+void init_world(game_t *game, start_t *start)
 {
     sfSprite_setPosition(game->perso, midle_screen);
     sfSprite_setScale(game->perso, scale_game);
@@ -22,16 +97,87 @@ void init_world(game_t *game)
     game->persorect.height = 60;
     game->stats = -1;
     game->is_anim = 0;
-    game->pos_x = 0;
-    game->pos_y = 0;
+    if (start->saves->load_save != 2) {
+        game->pos_x = 0;
+        game->pos_y = 0;
+    }
+    start->saves->load_save = 0;
+    create_sprite("assets/menu.png", &game->menu, &game->texture_menu, NULL);
     sfSprite_setTextureRect(game->perso, game->persorect);
 }
 
 void anim_perso(game_t *game)
 {
-    if (game->perso_s >= 0.12 && game->is_anim != 0) {
+    static int i = 0;
+    static int j = 0;
+    static int k = 0;
+
+    if (game->perso_s >= 0.07 && game->is_anim != 0 && game->map == HOUSE_START) {
         game->persorect.left += 65;
-        if (game->persorect.left >= 240) {
+        if (i == 0) {
+            if (game->is_anim == 1 && hitbox_house[16 - (game->pos_y / 32)][29 - (game->pos_x / 32)] != 'O')
+                k = 1;
+            if (game->is_anim == 4 && hitbox_house[17 - (game->pos_y / 32)][30 - (game->pos_x / 32)] != 'O')
+                k = 1;
+            if (game->is_anim == 2 && hitbox_house[15 - (game->pos_y / 32)][30 - (game->pos_x / 32)] != 'O')
+                k = 1;
+            if (game->is_anim == 3 && hitbox_house[16 - (game->pos_y / 32)][31 - (game->pos_x / 32)] != 'O')
+                k = 1;
+            if (game->is_anim == 4 && hitbox_house[17 - (game->pos_y / 32)][30 - (game->pos_x / 32)] == 'A') {
+                game->map = CITY;
+                game->pos_y = -128;
+                game->pos_x = 320;
+            }
+        }
+        i += 1;
+        if (game->is_anim == 1 && k == 1) {
+            game->pos_x += 8;
+        }
+        if (game->is_anim == 2 && k == 1)
+            game->pos_y += 8;
+        if (game->is_anim == 4 && k == 1)
+            game->pos_y -= 8;
+        if (game->is_anim == 3 && k == 1)
+            game->pos_x -= 8;
+        if (i >= 4) {
+            i = 0;
+            k = 0;
+            game->persorect.left = 0;
+            game->is_anim = 0;
+        }
+        sfSprite_setTextureRect(game->perso, game->persorect);
+        sfClock_restart(game->perso_c);
+    }
+    if (game->perso_s >= 0.07 && game->is_anim != 0 && game->map == CITY) {
+        game->persorect.left += 65;
+        if (i == 0) {
+            if (game->is_anim == 1 && hitbox_city[16 - (game->pos_y / 32)][29 - (game->pos_x / 32)] != 'O')
+                j = 1;
+            if (game->is_anim == 4 && hitbox_city[17 - (game->pos_y / 32)][30 - (game->pos_x / 32)] != 'O')
+                j = 1;
+            if (game->is_anim == 2 && hitbox_city[15 - (game->pos_y / 32)][30 - (game->pos_x / 32)] != 'O')
+                j = 1;
+            if (game->is_anim == 3 && hitbox_city[16 - (game->pos_y / 32)][31 - (game->pos_x / 32)] != 'O')
+                j = 1;
+            if (game->is_anim == 2 && hitbox_city[15 - (game->pos_y / 32)][30 - (game->pos_x / 32)] == 'A') {
+                game->map = HOUSE_START;
+                game->pos_x = 192;
+                game->pos_y = -352;
+            }
+        }
+        if (game->is_anim == 1 && j == 1) {
+            game->pos_x += 8;
+        }
+        if (game->is_anim == 2 && j == 1)
+            game->pos_y += 8;
+        if (game->is_anim == 4 && j == 1)
+            game->pos_y -= 8;
+        if (game->is_anim == 3 && j == 1)
+            game->pos_x -= 8;
+        i += 1;
+        if (i >= 4) {
+            i = 0;
+            j = 0;
             game->persorect.left = 0;
             game->is_anim = 0;
         }
@@ -71,6 +217,8 @@ void draw_perso(game_t *game, start_t *start)
 {
     if (start->scene == WORLD) {
         moove_perso(game);
+    }
+    if (start->scene == WORLD || start->scene == MENU) {
         sfRenderWindow_drawSprite(start->my_rpg, game->perso, NULL);
     }
 }

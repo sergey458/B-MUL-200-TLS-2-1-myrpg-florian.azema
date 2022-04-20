@@ -20,6 +20,8 @@ void manage_event(start_t *start, game_t *game)
         && start->scene == NEW_GAME_NAME && my_strcmp("Enter Name", start->saves->current_save) != 0) {
             is_new_game(start);
         }
+        if ((event.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyEnter) == sfTrue) && start->scene == WORLD)
+            start->scene = MENU;
         if (event.type == sfEvtKeyPressed && game->status == NAME) {
             manage_key(event.key.code, game->name);
         }

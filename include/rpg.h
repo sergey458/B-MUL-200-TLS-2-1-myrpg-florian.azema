@@ -25,7 +25,7 @@
     #define _DEFENDER_
     #define EXIT_HELPER 0
     void manage_event(start_t *start, game_t *game);
-    void init_start(start_t *start);
+    void init_start(start_t *start, game_t *game);
     void handle_start_menu(start_t *start);
     void create_sprite(char *path, sfSprite **sprite, sfTexture **texture,
         sfVector2f *basepos);
@@ -44,5 +44,6 @@
     void game_launch(game_t *game, start_t *start);
     void draw_perso(game_t *game, start_t *start);
     void choose_name(start_t *start, game_t *game);
-    int fill_strtab(char **array);
+    char *put_save(start_t *start);
+    void init_world(game_t *game, start_t *start);
 #endif

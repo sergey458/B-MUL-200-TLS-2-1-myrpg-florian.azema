@@ -48,6 +48,7 @@ void init_save(start_t *start)
     start->saves->saveText = sfText_create();
     start->saves->fontsave = sfFont_createFromFile("assets/text.ttf");
     start->saves->carac = 0;
+    memset(&start->saves->current_save, 0, 256);
     current_save_find(start);
 }
 
@@ -59,7 +60,7 @@ void start_game(start_t *start)
         start->scene = NEW_GAME_NAME;
         sfText_setString(start->saves->saveText, start->saves->current_save);
     } else {
-        start->scene = START_GAME;
+        start->saves->load_save = 1;
     }
 }
 
@@ -98,7 +99,7 @@ void is_button_pressed(start_t *start)
         memset(&start->saves->current_save, 0, sizeof(start->saves->current_save));
         start->saves->carac = my_strcmpn("SAVE NAME:", start->saves->save_file, start->saves->carac);
         for (int i = 0; start->saves->save_file[start->saves->carac] != '\n' &&
-        start->saves->carac != -1; start->saves->carac++, i++)
+        start->saves->save_file[start->saves->carac] != '\0' && start->saves->carac != -1; start->saves->carac++, i++)
             start->saves->current_save[i] = start->saves->save_file[start->saves->carac];
         if (start->saves->carac == -1) {
             start->saves->carac = 0;

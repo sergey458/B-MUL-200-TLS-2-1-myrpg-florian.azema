@@ -70,8 +70,8 @@ void init_game_start(game_t *game)
     create_sprite("assets/perso.png", &game->perso, &game->texture_perso, NULL);
     game->pokefont = sfFont_createFromFile("assets/pokemon.ttf");
     create_sprite("assets/professeur.png", &game->chen, &game->texture_chen, &shen_pos);
-    sfSprite_setScale(game->chen, chen_scale);
     sfText_setFont(game->prestext, game->pokefont);
+    sfSprite_setScale(game->chen, chen_scale);
     sfText_setPosition(game->prestext, text_pos);
 }
 

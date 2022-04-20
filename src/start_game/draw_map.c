@@ -7,43 +7,303 @@
 
 #include "rpg.h"
 
+int draw_tile_element(game_t *game, start_t *start, char *buff, int i)
+{
+    if (buff[i] == 'a' && buff[i + 1] == '1') {
+        game->insiderect.left = 0;
+        game->insiderect.top = 0;
+        game->insiderect.height = 33;
+        game->insiderect.width = 33;
+        sfSprite_setTextureRect(game->inside, game->insiderect);
+        sfRenderWindow_drawSprite(start->my_rpg, game->inside, NULL);
+        i += 2;
+    }
+    if (buff[i] == 'a' && buff[i + 1] == '2') {
+        game->insiderect.left = 0;
+        game->insiderect.top = 33;
+        game->insiderect.height = 64;
+        game->insiderect.width = 32;
+        game->pos.y -= 32;
+        sfSprite_setPosition(game->inside, game->pos);
+        game->pos.y += 32;
+        sfSprite_setTextureRect(game->inside, game->insiderect);
+        sfRenderWindow_drawSprite(start->my_rpg, game->inside, NULL);
+        i += 2;
+    }
+    if (buff[i] == 'a' && buff[i + 1] == '4') {
+        game->insiderect.left = 0;
+        game->insiderect.top = 140;
+        game->insiderect.height = 70;
+        game->insiderect.width = 70;
+        game->pos.y -= 40;
+        game->pos.x -= 40;
+        sfSprite_setPosition(game->inside, game->pos);
+        game->pos.y += 40;
+        game->pos.x += 40;
+        sfSprite_setTextureRect(game->inside, game->insiderect);
+        sfRenderWindow_drawSprite(start->my_rpg, game->inside, NULL);
+        i += 2;
+    }
+    if (buff[i] == 'a' && buff[i + 1] == '5') {
+        game->insiderect.left = 0;
+        game->insiderect.top = 214;
+        game->insiderect.height = 32;
+        game->insiderect.width = 92;
+        game->pos.x -= 64;
+        sfSprite_setPosition(game->inside, game->pos);
+        game->pos.x += 64;
+        sfSprite_setTextureRect(game->inside, game->insiderect);
+        sfRenderWindow_drawSprite(start->my_rpg, game->inside, NULL);
+        i += 2;
+    }
+    if (buff[i] == 'a' && buff[i + 1] == '6') {
+        game->insiderect.left = 0;
+        game->insiderect.top = 246;
+        game->insiderect.height = 64;
+        game->insiderect.width = 32;
+        game->pos.y -= 28;
+        sfSprite_setPosition(game->inside, game->pos);
+        game->pos.y += 28;
+        sfSprite_setTextureRect(game->inside, game->insiderect);
+        sfRenderWindow_drawSprite(start->my_rpg, game->inside, NULL);
+        i += 2;
+    }
+    if (buff[i] == 'a' && buff[i + 1] == '7') {
+        game->extrect.left = 0;
+        game->extrect.top = 0;
+        game->extrect.height = 32;
+        game->extrect.width = 32;
+        sfSprite_setTextureRect(game->ext, game->extrect);
+        sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
+        i += 2;
+    }
+    if (buff[i] == 'a' && buff[i + 1] == '7') {
+        game->extrect.left = 0;
+        game->extrect.top = 0;
+        game->extrect.height = 32;
+        game->extrect.width = 32;
+        sfSprite_setTextureRect(game->ext, game->extrect);
+        sfSprite_setPosition(game->ext, game->pos);
+        sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
+        i += 2;
+    }
+    if (buff[i] == 'a' && buff[i + 1] == '8') {
+        game->extrect.left = 32;
+        game->extrect.top = 0;
+        game->extrect.height = 32;
+        game->extrect.width = 32;
+        sfSprite_setTextureRect(game->ext, game->extrect);
+        sfSprite_setPosition(game->ext, game->pos);
+        sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
+        i += 2;
+    }
+    if (buff[i] == 'a' && buff[i + 1] == '9') {
+        game->extrect.left = 64;
+        game->extrect.top = 0;
+        game->extrect.height = 32;
+        game->extrect.width = 32;
+        sfSprite_setTextureRect(game->ext, game->extrect);
+        sfSprite_setPosition(game->ext, game->pos);
+        sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
+        i += 2;
+    }
+    if (buff[i] == 'b' && buff[i + 1] == '1') {
+        game->extrect.left = 96;
+        game->extrect.top = 0;
+        game->extrect.height = 32;
+        game->extrect.width = 32;
+        sfSprite_setTextureRect(game->ext, game->extrect);
+        sfSprite_setPosition(game->ext, game->pos);
+        sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
+        i += 2;
+    }
+    if (buff[i] == 'b' && buff[i + 1] == '2') {
+        game->extrect.left = 128;
+        game->extrect.top = 0;
+        game->extrect.height = 32;
+        game->extrect.width = 32;
+        sfSprite_setTextureRect(game->ext, game->extrect);
+        sfSprite_setPosition(game->ext, game->pos);
+        sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
+        i += 2;
+    }
+    if (buff[i] == 'b' && buff[i + 1] == '3') {
+        game->extrect.left = 160;
+        game->extrect.top = 0;
+        game->extrect.height = 32;
+        game->extrect.width = 32;
+        sfSprite_setTextureRect(game->ext, game->extrect);
+        sfSprite_setPosition(game->ext, game->pos);
+        sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
+        i += 2;
+    }
+    if (buff[i] == 'b' && buff[i + 1] == '4') {
+        game->extrect.left = 0;
+        game->extrect.top = 38;
+        game->extrect.height = 190;
+        game->extrect.width = 140;
+        game->pos.x -= 118;
+        game->pos.y -= 158;
+        sfSprite_setPosition(game->ext, game->pos);
+        sfSprite_setTextureRect(game->ext, game->extrect);
+        sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
+        game->pos.x += 118;
+        game->pos.y += 158;
+        i += 2;
+    }
+    return i;
+}
+
+int put_multiple(game_t *game, start_t *start, int i, char *buff)
+{
+    i++;
+    for (; buff[i] != ']';) {
+        i = draw_tile_element(game, start, buff, i);
+    }
+    i++;
+    return i;
+}
+
+void draw_element(char *buff, game_t *game, start_t *start)
+{
+    int i = 0;
+
+    if ((start->scene == WORLD || start->scene == MENU)) {
+        game->pos.x = game->pos_x;
+        game->pos.y = game->pos_y;
+        for (i = 0; i != my_strlen(buff) && buff[i] != '\0';) {
+            if (buff[i] == '\n') {
+                game->pos.x = game->pos_x;
+                game->pos.y += 32;
+                i += 1;
+            }
+            if (buff[i] == 'n' && buff[i + 1] == 'o') {
+                i += 2;
+                game->pos.x += 32;
+            }
+            if (buff[i] == '[') {
+                sfSprite_setPosition(game->inside, game->pos);
+                i = put_multiple(game, start, i, buff);
+                game->pos.x += 32;
+            }
+            if (buff[i] == 'a' && buff[i + 1] == '1') {
+                game->insiderect.left = 0;
+                game->insiderect.top = 0;
+                game->insiderect.height = 33;
+                game->insiderect.width = 33;
+                sfSprite_setTextureRect(game->inside, game->insiderect);
+                sfSprite_setPosition(game->inside, game->pos);
+                sfRenderWindow_drawSprite(start->my_rpg, game->inside, NULL);
+                i += 2;
+                game->pos.x += 32;
+            }
+            if (buff[i] == 'a' && buff[i + 1] == '3') {
+                game->insiderect.left = 0;
+                game->insiderect.top = 96;
+                game->insiderect.height = 44;
+                game->insiderect.width = 48;
+                game->pos.y -= 12;
+                game->pos.x -= 12;
+                sfSprite_setPosition(game->inside, game->pos);
+                game->pos.y += 12;
+                game->pos.x += 12;
+                sfSprite_setTextureRect(game->inside, game->insiderect);
+                sfRenderWindow_drawSprite(start->my_rpg, game->inside, NULL);
+                i += 2;
+                game->pos.x += 32;
+            }
+            if (buff[i] == 'a' && buff[i + 1] == '7') {
+                game->extrect.left = 0;
+                game->extrect.top = 0;
+                game->extrect.height = 32;
+                game->extrect.width = 32;
+                sfSprite_setTextureRect(game->ext, game->extrect);
+                sfSprite_setPosition(game->ext, game->pos);
+                sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
+                i += 2;
+                game->pos.x += 32;
+            }
+            if (buff[i] == 'a' && buff[i + 1] == '8') {
+                game->extrect.left = 32;
+                game->extrect.top = 0;
+                game->extrect.height = 32;
+                game->extrect.width = 32;
+                sfSprite_setTextureRect(game->ext, game->extrect);
+                sfSprite_setPosition(game->ext, game->pos);
+                sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
+                i += 2;
+                game->pos.x += 32;
+            }
+            if (buff[i] == 'a' && buff[i + 1] == '9') {
+                game->extrect.left = 64;
+                game->extrect.top = 0;
+                game->extrect.height = 32;
+                game->extrect.width = 32;
+                sfSprite_setTextureRect(game->ext, game->extrect);
+                sfSprite_setPosition(game->ext, game->pos);
+                sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
+                i += 2;
+                game->pos.x += 32;
+            }
+            if (buff[i] == 'b' && buff[i + 1] == '1') {
+                game->extrect.left = 96;
+                game->extrect.top = 0;
+                game->extrect.height = 32;
+                game->extrect.width = 32;
+                sfSprite_setTextureRect(game->ext, game->extrect);
+                sfSprite_setPosition(game->ext, game->pos);
+                sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
+                i += 2;
+                game->pos.x += 32;
+            }
+            if (buff[i] == 'b' && buff[i + 1] == '2') {
+                game->extrect.left = 128;
+                game->extrect.top = 0;
+                game->extrect.height = 32;
+                game->extrect.width = 32;
+                sfSprite_setTextureRect(game->ext, game->extrect);
+                sfSprite_setPosition(game->ext, game->pos);
+                sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
+                i += 2;
+                game->pos.x += 32;
+            }
+            if (buff[i] == 'b' && buff[i + 1] == '3') {
+                game->extrect.left = 160;
+                game->extrect.top = 0;
+                game->extrect.height = 32;
+                game->extrect.width = 32;
+                sfSprite_setTextureRect(game->ext, game->extrect);
+                sfSprite_setPosition(game->ext, game->pos);
+                sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
+                i += 2;
+                game->pos.x += 32;
+            }
+        }
+    }
+}
+
 void draw_map(game_t *game, start_t *start)
 {
-    static int load = 0;
-    static char buff[10000];
-    if (start->scene == WORLD) {
-        if (game->stats != -1)
-            init_world(game);
-    sfVector2f pos = {0, 0};
-    int i = 0;
-    if (load == 0) {
+    char buff[100000];
+    int fd = 0;
+
+    memset(&buff, 0, my_strlen(buff));
+    if (game->stats != -1 && start->scene == WORLD) {
+        init_world(game, start);
+        game->pos.x = 0;
+        game->pos.y = 0;
+        create_sprite("assets/tileset_ext.png", &game->ext, &game->texture_ext, NULL);
         create_sprite("assets/tileset_int.png", &game->inside, &game->texture_inside, NULL);
-        int fd = open("assets/map.txt", O_RDONLY);
+    }
+    if (game->map == HOUSE_START) {
+        fd = open("assets/house.txt", O_RDONLY);
         read(fd, buff, (10000));
         close(fd);
-        load = 1;
     }
-    for (i = 0; i != 4234;) {
-        if (buff[i] == '\n') {
-            pos.x = 0;
-            pos.y += 32;
-            i += 1;
-        }
-        if (buff[i] == 'a' && buff[i + 1] == '0') {
-            i += 2;
-            pos.x += 32;
-        }
-        if (buff[i] == 'a' && buff[i + 1] == '1') {
-            game->insiderect.left = 0;
-            game->insiderect.top = 0;
-            game->insiderect.height = 33;
-            game->insiderect.width = 33;
-            sfSprite_setTextureRect(game->inside, game->insiderect);
-            sfSprite_setPosition(game->inside, pos);
-            sfRenderWindow_drawSprite(start->my_rpg, game->inside, NULL);
-            i += 2;
-            pos.x += 32;
-        }
+    if (game->map == CITY) {
+        fd = open("assets/city.txt", O_RDONLY);
+        read(fd, buff, (10000));
+        close(fd);
     }
-    }
+    draw_element(buff, game, start);
 }

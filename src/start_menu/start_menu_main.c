@@ -60,7 +60,7 @@ void create_scene_start(start_t *start)
     start->birds->bird_rect = bird_rect_create(start->birds->bird_rect);
 }
 
-void init_start(start_t *start)
+void init_start(start_t *start, game_t *game)
 {
     sfVideoMode mode = {window_width, window_height, bits_per_pixel};
 
@@ -69,8 +69,12 @@ void init_start(start_t *start)
     start->buttons = malloc(sizeof(buttons_t));
     start->saves = malloc(sizeof(saves_t));
     init_save(start);
+    game->stats = 0;
+    game->status = 0;
+    game->map = 0;
     start->my_rpg = sfRenderWindow_create(mode, "my_rpg", sfClose | sfFullscreen, NULL);
     start->scene = START_MENU;
+    start->saves->load_save = 0;
     create_scene_start(start);
 }
 

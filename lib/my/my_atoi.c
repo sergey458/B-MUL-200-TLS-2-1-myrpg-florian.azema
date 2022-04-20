@@ -5,7 +5,7 @@
 ** asvjsefs
 */
 
-int strnbrs(char *av)
+int my_atoi(char *av)
 {
     int i = 0;
     int chartonumber = 0;

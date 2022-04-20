@@ -18,6 +18,7 @@
         NEW_GAME_NAME,
         NEW_GAME_START,
         WORLD,
+        MENU,
     };
     enum start_status_s {
         PROF,
@@ -27,6 +28,7 @@
     };
     enum map_pos_s {
         HOUSE_START,
+        CITY,
     };
     typedef struct saves_s {
         char *save_file;
@@ -35,6 +37,7 @@
         char current_save[256];
         int carac;
         int file_length;
+        int load_save;
     } saves_t;
     typedef struct birds_s {
         float bird_s;
@@ -73,14 +76,20 @@
     typedef struct game_s {
         sfSprite *perso;
         sfTexture *texture_perso;
+        sfSprite *menu;
+        sfIntRect menurect;
+        sfTexture *texture_menu;
         sfSprite *chen;
         sfTexture *texture_chen;
         sfIntRect persorect;
         sfIntRect insiderect;
+        sfIntRect extrect;
         sfTexture *texture_text_box;
         sfSprite *text_box;
         sfTexture *texture_inside;
         sfSprite *inside;
+        sfTexture *texture_ext;
+        sfSprite *ext;
         sfText *prestext;
         sfText *name_text;
         sfFont *pokefont;
@@ -102,6 +111,7 @@
         int is_anim;
         char display[2048];
         char stock[2048];
+        sfVector2f pos;
         enum start_status_s status;
         enum map_pos_s map;
     } game_t;

@@ -46,4 +46,5 @@ char *my_itoa(int);
 void my_printf(char *str, ...);
 int my_strcmp(char const *s1, char const *s2);
 int my_strcmpn(char const *s1, char const *s2, int i);
+int my_atoi(char *);
 #endif
