@@ -46,4 +46,6 @@
     void choose_name(start_t *start, game_t *game);
     char *put_save(start_t *start);
     void init_world(game_t *game, start_t *start);
+    void draw_map(game_t *game, start_t *start);
+    void is_fight(start_t *start, game_t *game);
 #endif

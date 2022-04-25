@@ -25,9 +25,15 @@ void manage_event(start_t *start, game_t *game)
         if (event.type == sfEvtKeyPressed && game->status == NAME) {
             manage_key(event.key.code, game->name);
         }
+        if (event.type == sfEvtKeyPressed && start->scene == WORLD) {
+            if (sfKeyboard_isKeyPressed(sfKeyLeft) == sfTrue || sfKeyboard_isKeyPressed(sfKeyRight) == sfTrue
+            || sfKeyboard_isKeyPressed(sfKeyDown) == sfTrue || sfKeyboard_isKeyPressed(sfKeyUp) == sfTrue)
+                is_fight(start, game);
+        }
         if (event.type == sfEvtKeyPressed && start->scene == NEW_GAME_NAME) {
             manage_key(event.key.code, start->saves->current_save);
             sfText_setString(start->saves->saveText, start->saves->current_save);
         }
     }
 }
+

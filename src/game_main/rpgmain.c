@@ -38,7 +38,8 @@ void save_game(game_t *game, start_t *start)
     int i = strlen(start->saves->save_file);
 
     start->saves->carac = 0;
-    if (start->saves->carac = my_strcmpn(start->saves->current_save, start->saves->save_file, start->saves->carac) == -1) {
+    start->saves->carac = my_strcmpn(start->saves->current_save, start->saves->save_file, start->saves->carac);
+    if (start->saves->carac == -1) {
         start->saves->save_file = strncpd(start->saves->save_file, "SAVE NAME:", i);
         i += 10;
         start->saves->save_file = strncpd(start->saves->save_file, start->saves->current_save, i);
@@ -140,7 +141,6 @@ void load_save(game_t *game, start_t *start)
         create_sprite("assets/text_box.png", &game->text_box, &game->texture_text_box,
         NULL);
         create_sprite("assets/perso.png", &game->perso, &game->texture_perso, NULL);
-        start->saves->load_save = 2;
         start->saves->carac = 0;
         start->saves->carac = my_strcmpn(start->saves->current_save, start->saves->save_file, start->saves->carac);
         start->saves->carac = my_strcmpn("SEXE:", start->saves->save_file, start->saves->carac);
@@ -154,6 +154,7 @@ void load_save(game_t *game, start_t *start)
         start->saves->carac = my_strcmpn("SCENE2:", start->saves->save_file, start->saves->carac);
         game->status = my_atoi(put_save(start));
         start->scene = WORLD;
+        start->saves->load_save = 2;
     }
 }
 

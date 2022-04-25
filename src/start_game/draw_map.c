@@ -77,16 +77,6 @@ int draw_tile_element(game_t *game, start_t *start, char *buff, int i)
         sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
         i += 2;
     }
-    if (buff[i] == 'a' && buff[i + 1] == '7') {
-        game->extrect.left = 0;
-        game->extrect.top = 0;
-        game->extrect.height = 32;
-        game->extrect.width = 32;
-        sfSprite_setTextureRect(game->ext, game->extrect);
-        sfSprite_setPosition(game->ext, game->pos);
-        sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
-        i += 2;
-    }
     if (buff[i] == 'a' && buff[i + 1] == '8') {
         game->extrect.left = 32;
         game->extrect.top = 0;
@@ -143,12 +133,34 @@ int draw_tile_element(game_t *game, start_t *start, char *buff, int i)
         game->extrect.height = 190;
         game->extrect.width = 140;
         game->pos.x -= 118;
-        game->pos.y -= 158;
+        game->pos.y -= 168;
         sfSprite_setPosition(game->ext, game->pos);
         sfSprite_setTextureRect(game->ext, game->extrect);
         sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
         game->pos.x += 118;
-        game->pos.y += 158;
+        game->pos.y += 168;
+        i += 2;
+    }
+    if (buff[i] == 'b' && buff[i + 1] == '5') {
+        game->extrect.left = 192;
+        game->extrect.top = 0;
+        game->extrect.height = 64;
+        game->extrect.width = 60;
+        game->pos.y -= 64;
+        sfSprite_setPosition(game->ext, game->pos);
+        sfSprite_setTextureRect(game->ext, game->extrect);
+        sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
+        game->pos.y += 64;
+        i += 2;
+    }
+    if (buff[i] == 'b' && buff[i + 1] == '6') {
+        game->extrect.left = 256;
+        game->extrect.top = 0;
+        game->extrect.height = 36;
+        game->extrect.width = 36;
+        sfSprite_setPosition(game->ext, game->pos);
+        sfSprite_setTextureRect(game->ext, game->extrect);
+        sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
         i += 2;
     }
     return i;
@@ -284,10 +296,9 @@ void draw_element(char *buff, game_t *game, start_t *start)
 
 void draw_map(game_t *game, start_t *start)
 {
-    char buff[100000];
+    static char buff[100000];
     int fd = 0;
 
-    memset(&buff, 0, my_strlen(buff));
     if (game->stats != -1 && start->scene == WORLD) {
         init_world(game, start);
         game->pos.x = 0;
@@ -295,15 +306,19 @@ void draw_map(game_t *game, start_t *start)
         create_sprite("assets/tileset_ext.png", &game->ext, &game->texture_ext, NULL);
         create_sprite("assets/tileset_int.png", &game->inside, &game->texture_inside, NULL);
     }
-    if (game->map == HOUSE_START) {
+    if (game->map == HOUSE_START && game->i == 1) {
         fd = open("assets/house.txt", O_RDONLY);
+        memset(&buff, 0, my_strlen(buff));
         read(fd, buff, (10000));
         close(fd);
+        game->i = -1;
     }
-    if (game->map == CITY) {
+    if (game->map == CITY && game->i == 2) {
+        memset(&buff, 0, my_strlen(buff));
         fd = open("assets/city.txt", O_RDONLY);
-        read(fd, buff, (10000));
+        read(fd, buff, (50000));
         close(fd);
+        game->i = -1;
     }
     draw_element(buff, game, start);
 }

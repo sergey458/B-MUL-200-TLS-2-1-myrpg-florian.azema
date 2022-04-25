@@ -19,6 +19,7 @@
         NEW_GAME_START,
         WORLD,
         MENU,
+        FIGHT,
     };
     enum start_status_s {
         PROF,
@@ -114,5 +115,6 @@
         sfVector2f pos;
         enum start_status_s status;
         enum map_pos_s map;
+        int i;
     } game_t;
 #endif

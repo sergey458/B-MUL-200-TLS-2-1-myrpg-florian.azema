@@ -71,7 +71,7 @@ void init_start(start_t *start, game_t *game)
     init_save(start);
     game->stats = 0;
     game->status = 0;
-    game->map = 0;
+    game->map = HOUSE_START;
     start->my_rpg = sfRenderWindow_create(mode, "my_rpg", sfClose | sfFullscreen, NULL);
     start->scene = START_MENU;
     start->saves->load_save = 0;
