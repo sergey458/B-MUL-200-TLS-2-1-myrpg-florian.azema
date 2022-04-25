@@ -38,8 +38,7 @@ void save_game(game_t *game, start_t *start)
     int i = strlen(start->saves->save_file);
 
     start->saves->carac = 0;
-    start->saves->carac = my_strcmpn(start->saves->current_save, start->saves->save_file, start->saves->carac);
-    if (start->saves->carac == -1) {
+    if (start->saves->carac = my_strcmpn(start->saves->current_save, start->saves->save_file, start->saves->carac) == -1) {
         start->saves->save_file = strncpd(start->saves->save_file, "SAVE NAME:", i);
         i += 10;
         start->saves->save_file = strncpd(start->saves->save_file, start->saves->current_save, i);
