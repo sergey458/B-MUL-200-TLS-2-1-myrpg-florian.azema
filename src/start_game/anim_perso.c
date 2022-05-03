@@ -308,9 +308,8 @@ void anim_perso(game_t *game)
             }
         }
         i += 1;
-        if (game->is_anim == 1 && k == 1) {
+        if (game->is_anim == 1 && k == 1)
             game->pos_x += 8;
-        }
         if (game->is_anim == 2 && k == 1)
             game->pos_y += 8;
         if (game->is_anim == 4 && k == 1)
@@ -344,9 +343,8 @@ void anim_perso(game_t *game)
                 game->i = 1;
             }
         }
-        if (game->is_anim == 1 && j == 1) {
+        if (game->is_anim == 1 && j == 1)
             game->pos_x += 8;
-        }
         if (game->is_anim == 2 && j == 1)
             game->pos_y += 8;
         if (game->is_anim == 4 && j == 1)

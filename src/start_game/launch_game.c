@@ -23,21 +23,8 @@ un peu de toi :\nEs tu un garcon ? \n ou bien une fille ?# Daccord je vois vu ta
 bon dit moi c'est quoi ton petit nom ?\n appuie sur entree pour valider@ Ok je vois tes parents ne t'aimes pas\n\
 pour que tu portes un nom aussi pourris\n Bref quel esclave veux tu, appuie sur entree@ :D:D";
 
-void text_display(game_t *game, start_t *start)
+void text_display2(game_t *game, start_t *start)
 {
-    game->text_t = sfClock_getElapsedTime(game->text_c);
-    game->text_s = game->text_t.microseconds / 1000000.0;
-    if (game->text_s >= 0.02) {
-        if (game->display[game->text_char] != '#' &&
-        game->display[game->text_char] != '@') {
-            game->stock[game->count] = game->display[game->text_char];
-            game->text_char++;
-            game->count++;
-            sfClock_restart(game->text_c);
-            sfText_setString(game->prestext, game->stock);
-        }
-    }
-
     if (sfKeyboard_isKeyPressed(sfKeyEnter) == sfTrue && game->status == START_AVENTURE
     && game->display[game->text_char] == '@') {
         start->scene = WORLD;
@@ -54,6 +41,23 @@ void text_display(game_t *game, start_t *start)
         game->status = NAME;
     sfText_setColor(game->prestext, sfBlack);
     sfRenderWindow_drawText(start->my_rpg, game->prestext, NULL);
+}
+
+void text_display(game_t *game, start_t *start)
+{
+    game->text_t = sfClock_getElapsedTime(game->text_c);
+    game->text_s = game->text_t.microseconds / 1000000.0;
+    if (game->text_s >= 0.02) {
+        if (game->display[game->text_char] != '#' &&
+        game->display[game->text_char] != '@') {
+            game->stock[game->count] = game->display[game->text_char];
+            game->text_char++;
+            game->count++;
+            sfClock_restart(game->text_c);
+            sfText_setString(game->prestext, game->stock);
+        }
+    }
+    text_display2(game, start);
 }
 
 void init_game_start(game_t *game)
@@ -136,16 +140,9 @@ void display_girl_boy(game_t *game, start_t *start)
     girl_set(game, start);
 }
 
-void choose_slave(start_t *start, game_t *game)
+void choose_salamwesh(start_t *start, game_t *game)
 {
     sfVector2f pos1 = {200, 200};
-    sfVector2f pos2 = {750, 200};
-    sfVector2f pos3 = {1200, 200};
-
-    game->pokerec.left = 0;
-    game->pokerec.width = 500;
-    game->pokerec.top = 0;
-    game->pokerec.height = 500;
     sfSprite_setTextureRect(game->sal, game->pokerec);
     sfSprite_setPosition(game->sal, pos1);
     if (game->count_rect == 0)
@@ -154,6 +151,16 @@ void choose_slave(start_t *start, game_t *game)
         sfSprite_setColor(game->sal, opacity);
     sfRenderWindow_drawSprite(start->my_rpg, game->sal, NULL);
     game->pokerec.left = 500;
+    pos1.x += 100;
+    pos1.y -= 100;
+    sfText_setString(game->name_text, "Salamwesh");
+    sfText_setPosition(game->name_text, pos1);
+    sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+}
+
+void choose_carapuceau(start_t *start, game_t *game)
+{
+    sfVector2f pos2 = {750, 200};
     sfSprite_setTextureRect(game->sal, game->pokerec);
     sfSprite_setPosition(game->sal, pos2);
     if (game->count_rect == 3)
@@ -162,6 +169,16 @@ void choose_slave(start_t *start, game_t *game)
         sfSprite_setColor(game->sal, opacity);
     sfRenderWindow_drawSprite(start->my_rpg, game->sal, NULL);
     game->pokerec.left = 1000;
+    pos2.x += 20;
+    pos2.y -= 100;
+    sfText_setString(game->name_text, "Carapuceau");
+    sfText_setPosition(game->name_text, pos2);
+    sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+}
+
+void choose_bulbizarabe(start_t *start, game_t *game)
+{
+    sfVector2f pos3 = {1200, 200};
     sfSprite_setTextureRect(game->sal, game->pokerec);
     sfSprite_setPosition(game->sal, pos3);
     if (game->count_rect == 6)
@@ -169,21 +186,23 @@ void choose_slave(start_t *start, game_t *game)
     else
         sfSprite_setColor(game->sal, opacity);
     sfRenderWindow_drawSprite(start->my_rpg, game->sal, NULL);
-    pos1.x += 100;
-    pos2.x += 20;
     pos3.x += 100;
-    pos1.y -= 100;
-    pos2.y -= 100;
     pos3.y -= 100;
-    sfText_setString(game->name_text, "Salamwesh");
-    sfText_setPosition(game->name_text, pos1);
-    sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
-    sfText_setString(game->name_text, "Carapuceau");
-    sfText_setPosition(game->name_text, pos2);
-    sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
     sfText_setString(game->name_text, "Bulbizarabe");
     sfText_setPosition(game->name_text, pos3);
     sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+}
+
+void choose_slave(start_t *start, game_t *game)
+{
+
+    game->pokerec.left = 0;
+    game->pokerec.width = 500;
+    game->pokerec.top = 0;
+    game->pokerec.height = 500;
+    choose_salamwesh(start, game);
+    choose_carapuceau(start, game);
+    choose_bulbizarabe(start, game);
 }
 
 void game_launch(game_t *game, start_t *start)

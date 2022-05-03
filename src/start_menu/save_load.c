@@ -26,6 +26,15 @@ void current_save_find(start_t *start)
     sfText_setString(start->saves->saveText, start->saves->current_save);
 }
 
+void init_save2(start_t *start)
+{
+    start->saves->saveText = sfText_create();
+    start->saves->fontsave = sfFont_createFromFile("assets/text.ttf");
+    start->saves->carac = 0;
+    memset(&start->saves->current_save, 0, 256);
+    current_save_find(start);
+}
+
 void init_save(start_t *start)
 {
     int i = 0;
@@ -45,11 +54,7 @@ void init_save(start_t *start)
     start->saves->file_length = i;
     start->saves->save_file[i] = '\0';
     close(fd);
-    start->saves->saveText = sfText_create();
-    start->saves->fontsave = sfFont_createFromFile("assets/text.ttf");
-    start->saves->carac = 0;
-    memset(&start->saves->current_save, 0, 256);
-    current_save_find(start);
+    init_save2(start);
 }
 
 void start_game(start_t *start)
