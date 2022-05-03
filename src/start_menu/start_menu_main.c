@@ -69,6 +69,7 @@ void init_start(start_t *start, game_t *game)
     start->buttons = malloc(sizeof(buttons_t));
     start->saves = malloc(sizeof(saves_t));
     init_save(start);
+    game->count_rect = 0;
     game->stats = 0;
     game->status = 0;
     game->map = HOUSE_START;

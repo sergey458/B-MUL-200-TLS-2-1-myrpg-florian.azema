@@ -21,7 +21,7 @@ Mais tout le monde m'appelle professeur #Avant de commencer, c'est le debut d'un
 Si tu as besoin de conseils, je suis tout a fait apte\na t'en donner !#Assez parlez de moi, parlons\
  un peu de toi :\nEs tu un garcon ? \n ou bien une fille ?# Daccord je vois vu ta tete j'aurais cru l'inverse\n\
 bon dit moi c'est quoi ton petit nom ?\n appuie sur entree pour valider@ Ok je vois tes parents ne t'aimes pas\n\
-pour que tu portes un nom aussi pourris\n Bref l'aventure t'attend bonne chance !#";
+pour que tu portes un nom aussi pourris\n Bref quel esclave veux tu, appuie sur entree@ :D:D";
 
 void text_display(game_t *game, start_t *start)
 {
@@ -37,14 +37,16 @@ void text_display(game_t *game, start_t *start)
             sfText_setString(game->prestext, game->stock);
         }
     }
+
+    if (sfKeyboard_isKeyPressed(sfKeyEnter) == sfTrue && game->status == START_AVENTURE
+    && game->display[game->text_char] == '@') {
+        start->scene = WORLD;
+    }
     if (game->display[game->text_char] == '#' && (sfKeyboard_isKeyPressed(sfKeyA) == sfTrue))
     {
         game->count = 0;
         memset(&game->stock, 0, sizeof(game->stock));
         game->text_char++;
-        if (game->text_char >= 400) {
-            start->scene = WORLD;
-        }
     }
     if (game->text_char == 226) {
         game->status = GENDER;
@@ -71,6 +73,7 @@ void init_game_start(game_t *game)
     game->pokefont = sfFont_createFromFile("assets/pokemon.ttf");
     create_sprite("assets/professeur.png", &game->chen, &game->texture_chen, &shen_pos);
     sfText_setFont(game->prestext, game->pokefont);
+    create_sprite("assets/pokemon.png", &game->sal, &game->texture_sal, NULL);
     sfSprite_setScale(game->chen, chen_scale);
     sfText_setPosition(game->prestext, text_pos);
 }
@@ -139,6 +142,56 @@ void display_girl_boy(game_t *game, start_t *start)
     girl_set(game, start);
 }
 
+void choose_slave(start_t *start, game_t *game)
+{
+    sfVector2f pos1 = {200, 200};
+    sfVector2f pos2 = {750, 200};
+    sfVector2f pos3 = {1200, 200};
+
+    game->pokerec.left = 0;
+    game->pokerec.width = 500;
+    game->pokerec.top = 0;
+    game->pokerec.height = 500;
+    sfSprite_setTextureRect(game->sal, game->pokerec);
+    sfSprite_setPosition(game->sal, pos1);
+    if (game->count_rect == 0) {
+        sfSprite_setColor(game->sal, opacity_base);
+    } else
+        sfSprite_setColor(game->sal, opacity);
+    sfRenderWindow_drawSprite(start->my_rpg, game->sal, NULL);
+    game->pokerec.left = 500;
+    sfSprite_setTextureRect(game->sal, game->pokerec);
+    sfSprite_setPosition(game->sal, pos2);
+    if (game->count_rect == 3) {
+        sfSprite_setColor(game->sal, opacity_base);
+    } else
+        sfSprite_setColor(game->sal, opacity);
+    sfRenderWindow_drawSprite(start->my_rpg, game->sal, NULL);
+    game->pokerec.left = 1000;
+    sfSprite_setTextureRect(game->sal, game->pokerec);
+    sfSprite_setPosition(game->sal, pos3);
+    if (game->count_rect == 6) {
+        sfSprite_setColor(game->sal, opacity_base);
+    } else
+        sfSprite_setColor(game->sal, opacity);
+    sfRenderWindow_drawSprite(start->my_rpg, game->sal, NULL);
+    pos1.x += 100;
+    pos2.x += 20;
+    pos3.x += 100;
+    pos1.y -= 100;
+    pos2.y -= 100;
+    pos3.y -= 100;
+    sfText_setString(game->name_text, "Salamwesh");
+    sfText_setPosition(game->name_text, pos1);
+    sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+    sfText_setString(game->name_text, "Carapuceau");
+    sfText_setPosition(game->name_text, pos2);
+    sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+    sfText_setString(game->name_text, "Bulbizarabe");
+    sfText_setPosition(game->name_text, pos3);
+    sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+}
+
 void game_launch(game_t *game, start_t *start)
 {
     if (start->scene == NEW_GAME_START) {
@@ -154,6 +207,8 @@ void game_launch(game_t *game, start_t *start)
         if (game->status == NAME) {
             choose_name(start, game);
         }
+        if (game->status == START_AVENTURE)
+            choose_slave(start, game);
         sfRenderWindow_drawSprite(start->my_rpg, game->text_box, NULL);
         text_display(game, start);
     }

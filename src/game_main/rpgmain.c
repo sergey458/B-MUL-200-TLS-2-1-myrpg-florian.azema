@@ -58,6 +58,17 @@ void save_game(game_t *game, start_t *start)
     start->saves->save_file = inser_str(start->saves->save_file, my_itoa(game->map), start->saves->carac);
     start->saves->carac = my_strcmpn("SCENE2:", start->saves->save_file, start->saves->carac);
     start->saves->save_file = inser_str(start->saves->save_file, my_itoa(game->status), start->saves->carac);
+    start->saves->carac = my_strcmpn("POKEMON:", start->saves->save_file, start->saves->carac);
+    for (int i = 0; i != game->j; i++) {
+        start->saves->save_file = inser_str(start->saves->save_file, my_itoa(game->pokemon[i].id), start->saves->carac);
+        start->saves->carac += my_strlen(my_itoa(game->pokemon[i].id));
+        start->saves->save_file = inser_str(start->saves->save_file, ",", start->saves->carac);
+        start->saves->carac++;
+        start->saves->save_file = inser_str(start->saves->save_file, my_itoa(game->pokemon[i].level), start->saves->carac);
+        start->saves->carac += my_strlen(my_itoa(game->pokemon[i].level));
+        start->saves->save_file = inser_str(start->saves->save_file, ",", start->saves->carac);
+        start->saves->carac++;
+    }
     start->saves->carac += my_strlen(my_itoa(game->stats));
     start->saves->save_file[start->saves->carac + 1] = '\0';
     write(fd, start->saves->save_file, strlen(start->saves->save_file));
@@ -69,9 +80,11 @@ void menu_detect(game_t *game, start_t *start)
     sfVector2f set_pos_menu = { 1100, 300 };
     static sfVector2f button_pos = {1283, 457};
     sfVector2f pos_save = {1320, 560};
-    char save_txt[] = "save";
+    sfVector2f pos_resume = {1485, 560};
+    sfVector2f pos_equipe = {1300, 463};
+    sfVector2f pos_menu = {1485, 463};
 
-    if (start->scene == MENU) {
+    if (start->scene == MENU && game->cbt != SWAP) {
         if (sfKeyboard_isKeyPressed(sfKeyLeft) == sfTrue)
             button_pos.x = 1283;
         if (sfKeyboard_isKeyPressed(sfKeyUp) == sfTrue)
@@ -82,6 +95,15 @@ void menu_detect(game_t *game, start_t *start)
             button_pos.y = 555;
         if (sfKeyboard_isKeyPressed(sfKeyA) == sfTrue && button_pos.x == 1283 && button_pos.y == 555)
             save_game(game, start);
+        if (sfKeyboard_isKeyPressed(sfKeyA) == sfTrue && button_pos.x == 1480 && button_pos.y == 555)
+            start->scene = WORLD;
+        if (sfKeyboard_isKeyPressed(sfKeyA) == sfTrue && button_pos.x == 1283 && button_pos.y == 457)
+            game->cbt = SWAP;
+        if (sfKeyboard_isKeyPressed(sfKeyA) == sfTrue && button_pos.x == 1480 && button_pos.y == 457) {
+            sfRenderWindow_destroy(start->my_rpg);
+            init_start(start, game);
+            start->scene = 0;
+        }
         game->menurect.top = 50;
         game->menurect.width = 750;
         game->menurect.height = 500;
@@ -94,8 +116,17 @@ void menu_detect(game_t *game, start_t *start)
         sfSprite_setTextureRect(game->menu, game->menurect);
         sfSprite_setPosition(game->menu, button_pos);
         sfRenderWindow_drawSprite(start->my_rpg, game->menu, NULL);
-        sfText_setString(game->name_text, save_txt);
+        sfText_setString(game->name_text, "Save");
         sfText_setPosition(game->name_text, pos_save);
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+        sfText_setString(game->name_text, "Resume");
+        sfText_setPosition(game->name_text, pos_resume);
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+        sfText_setString(game->name_text, "Equipe");
+        sfText_setPosition(game->name_text, pos_equipe);
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+        sfText_setString(game->name_text, "Menu");
+        sfText_setPosition(game->name_text, pos_menu);
         sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
     }
 }
@@ -126,6 +157,209 @@ char *put_save(start_t *start)
     }
     temp[i] = '\0';
     return temp;
+}
+
+void  reset_perso(game_t *game, start_t *start)
+{
+    sfVector2f scale_base = {1, 1};
+    sfVector2f midle = {950, 480};
+
+    game->persorect.top = game->sexe_perso;
+    game->persorect.width = 65;
+    game->persorect.height = 60;
+    game->persorect.left = 0;
+    sfSprite_setPosition(game->perso, midle);
+    sfSprite_setScale(game->perso, scale_base);
+}
+
+void fight_start(game_t *game, start_t *start)
+{
+    sfVector2f pos = {1000, 130};
+    sfVector2f pos2 = {100, 640};
+    sfVector2f pos1 = {1450, 180};
+    sfVector2f sal_pos = {450, 500};
+    sfVector2f lv1 = {100, 740};
+    sfVector2f lv2 = {1450, 280};
+    sfVector2f action_pos = {500, 930};
+    sfVector2f scale = {4, 4};
+    sfVector2f perso_pos = {0, 500};
+    sfVector2f captxt = {360, 950};
+    sfVector2f pos_dmg = {245, 699};
+    sfVector2f pos_dmg2 = {1603, 234};
+    static int j = 1;
+    static int i = 0;
+    char str1[400] = "/";
+    char str2[64] = "/";
+    char str[100] = "Lv.";
+    if (start->scene == FIGHT) {
+        sfRenderWindow_drawSprite(start->my_rpg, game->fight, NULL);
+    }
+    if (start->scene == FIGHT && game->cbt == SELECT) {
+        game->enemy_dmg = game->pokemon[game->k].hp;
+        draw_pokemon(game, pos2, game->pokemon[game->k].id, sal_pos);
+        sfRenderWindow_drawSprite(start->my_rpg, game->box, NULL);
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+        sfRenderWindow_drawSprite(start->my_rpg, game->sal, NULL);
+        draw_pokemon(game, pos1, game->alea, pos);
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+        sfRenderWindow_drawSprite(start->my_rpg, game->sal, NULL);
+        sfText_setString(game->name_text, my_strcat(str, my_itoa(game->pokemon[game->k].level)));
+        sfText_setPosition(game->name_text, lv1);
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+        str[3] = '\0', str[4] = '\0', str[5] = '\0';
+        sfText_setString(game->name_text, my_strcat(str, my_itoa(game->alealv)));
+        sfText_setPosition(game->name_text, lv2);
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+        lv1.x += 200;
+        lv2.x += 200;
+        sfText_setPosition(game->name_text, lv2);
+        sfText_setString(game->name_text, my_strcat(my_itoa(game->alealv * 10 + 100 - game->ally_dmg), my_strcat(str1, my_itoa(game->alealv * 10 + 100))));
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+        sfText_setPosition(game->name_text, lv1);
+        sfText_setString(game->name_text, my_strcat(my_itoa(game->pokemon[game->k].level * 10 + 100 - game->enemy_dmg), my_strcat(str2, my_itoa(game->pokemon[game->k].level * 10 + 100))));
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+        sfRenderWindow_drawSprite(start->my_rpg, game->sal, NULL);
+        sfRenderWindow_drawSprite(start->my_rpg, game->text_box, NULL);
+        sfText_setString(game->name_text, "Attaque");
+        sfText_setPosition(game->name_text, action_pos);
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+        sfText_setString(game->name_text, "Switch");
+        action_pos.x += 400;
+        sfText_setPosition(game->name_text, action_pos);
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+        sfText_setString(game->name_text, "Fuite");
+        action_pos.y += 70;
+        action_pos.x -= 400;
+        sfText_setPosition(game->name_text, action_pos);
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+        sfText_setString(game->name_text, "Capture");
+        action_pos.x += 400;
+        i = 0;
+        sfText_setPosition(game->name_text, action_pos);
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+        if (sfKeyboard_isKeyPressed(sfKeyA) && game->pos_rect.x == 480 && game->pos_rect.y == 980)
+            start->scene = WORLD;
+        sfSprite_setPosition(game->redrec, game->pos_rect);
+        sfRenderWindow_drawSprite(start->my_rpg, game->redrec, NULL);
+        game->dmgrect.top = 0;
+        game->dmgrect.width = 500;
+        sfSprite_setTextureRect(game->dmg, game->dmgrect);
+        sfSprite_setPosition(game->dmg, pos_dmg2);
+        sfRenderWindow_drawSprite(start->my_rpg, game->dmg, NULL);
+        game->dmgrect.top = 25;
+        game->dmgrect.width = (((game->alealv * 10 + 100) - game->ally_dmg) / (game->alealv * 10 + 100)) * 300;
+        sfSprite_setTextureRect(game->dmg, game->dmgrect);
+        sfSprite_setPosition(game->dmg, pos_dmg2);
+        sfRenderWindow_drawSprite(start->my_rpg, game->dmg, NULL);
+        game->dmgrect.top = 0;
+        game->dmgrect.width = 500;
+        sfSprite_setTextureRect(game->dmg, game->dmgrect);
+        sfSprite_setPosition(game->dmg, pos_dmg);
+        sfRenderWindow_drawSprite(start->my_rpg, game->dmg, NULL);
+        game->dmgrect.top = 25;
+        game->dmgrect.width = (((game->pokemon[game->k].level * 10 + 100) - game->enemy_dmg) / (game->pokemon[game->k].level * 10 + 100)) * 300;
+        sfSprite_setTextureRect(game->dmg, game->dmgrect);
+        sfSprite_setPosition(game->dmg, pos_dmg);
+        sfRenderWindow_drawSprite(start->my_rpg, game->dmg, NULL);
+    }
+    if (start->scene == FIGHT && game->cbt == CAPTURE) {
+        if (i == 0) {
+            game->pos_ball.x = 200;
+            game->pos_ball.y = 710;
+            j = 1;
+            if (game->sexe_perso > 500)
+                game->persorect.top = 760;
+            else
+                game->persorect.top = 260;
+            game->persorect.width = 169;
+            game->persorect.height = 170;
+            game->persorect.left = 0;
+            i = 1;
+            sfSprite_setPosition(game->perso, perso_pos);
+        }
+        game->perso_t = sfClock_getElapsedTime(game->perso_c);
+        game->perso_s = game->perso_t.microseconds / 1000000.0;
+        if (game->perso_s >= 0.2 && i != 2) {
+            game->persorect.left += 169;
+            sfClock_restart(game->perso_c);
+            game->pos_ball.x += 210;
+            game->pos_ball.y -= 55;
+            if (game->persorect.left > 700) {
+                game->persorect.left = 0;
+                i = 2;
+            }
+        }
+        if (game->perso_s >= 0.2 && j % 20 != 0) {
+            if (j % 2 == 0)
+                sfSprite_setRotation(game->ball, 15);
+            else
+                sfSprite_setRotation(game->ball, -15);
+            j += 1;
+            sfClock_restart(game->perso_c);
+        }
+        sfSprite_setPosition(game->ball, game->pos_ball);
+        sfSprite_setScale(game->perso, scale);
+        sfSprite_setTextureRect(game->perso, game->persorect);
+        sfRenderWindow_drawSprite(start->my_rpg, game->perso, NULL);
+        if (j != 60)
+            sfRenderWindow_drawSprite(start->my_rpg, game->ball, NULL);
+        draw_pokemon(game, pos2, game->pokemon[game->k].id, sal_pos);
+        sfRenderWindow_drawSprite(start->my_rpg, game->sal, NULL);
+        if (i != 2 || j == 60) {
+            draw_pokemon(game, pos1, game->alea, pos);
+            sfRenderWindow_drawSprite(start->my_rpg, game->sal, NULL);
+        }
+        if (j == 20) {
+            srand(time(NULL));
+            game->aleacap = (rand() % (100));
+            if (game->ally_dmg / ((game->alealv * 10) + 100) * 100 >= game->aleacap)
+                j = 40;
+            else
+                j = 60;
+        }
+        if (j % 20 == 0) {
+            sfText_setPosition(game->name_text, captxt);
+            sfSprite_setRotation(game->ball, 0);
+            sfRenderWindow_drawSprite(start->my_rpg, game->text_box, NULL);
+            if (j == 40) {
+                sfText_setString(game->name_text, "Capture reussie, bien joue !");
+                game->ally_dmg = 0;
+                game->enemy_dmg = 0;
+                if (sfKeyboard_isKeyPressed(sfKeyA) == sfTrue) {
+                    game->j++;
+                    game->pokemon[game->j].hp = 0;
+                    game->pokemon[game->j].id = game->alea;
+                    game->pokemon[game->j].level = game->alealv;
+                    reset_perso(game, start);
+                    start->scene = WORLD;
+                }
+            } else {
+                sfText_setString(game->name_text, "Capture rate, reessaie !");
+                if (sfKeyboard_isKeyPressed(sfKeyA) == sfTrue) {
+                    reset_perso(game, start);
+                    game->cbt = SELECT;
+                }
+            }
+            sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+        }
+    }
+    if (game->cbt == SWAP) {
+        char lv[10] = "Lv.";
+        sfVector2f sprite_scale = {0.3, 0.3};
+        sfVector2f basic_scale = {1, 1};
+        sfVector2f sprite_pos = {750, 400};
+        sfVector2f name_pos = {900, 420};
+        sfRenderWindow_drawSprite(start->my_rpg, game->tab, NULL);
+        sfSprite_setScale(game->sal, sprite_scale);
+        draw_pokemon(game, name_pos, game->pokemon[game->k].id, sprite_pos);
+        sfRenderWindow_drawSprite(start->my_rpg, game->sal, NULL);
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+        name_pos.y += 40;
+        sfText_setPosition(game->name_text, name_pos);
+        sfText_setString(game->name_text, my_strcat(lv, my_itoa(game->pokemon[game->k].level)));
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+        sfSprite_setScale(game->sal, basic_scale);
+    }
 }
 
 void load_save(game_t *game, start_t *start)
@@ -172,6 +406,7 @@ void my_rpg(void)
         draw_map(game, start);
         draw_perso(game, start);
         menu_detect(game, start);
+        fight_start(game,start);
         sfRenderWindow_display(start->my_rpg);
     }
 }

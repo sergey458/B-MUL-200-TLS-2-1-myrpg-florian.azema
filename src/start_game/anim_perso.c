@@ -11,6 +11,8 @@
 static const sfVector2f midle_screen = {950, 480};
 static const sfVector2f scale_game = {1, 1};
 static const sfColor no_opacity = {255, 255, 255, 255};
+static const sfVector2f text_pos_seta = {200, 850};
+static const sfVector2f text_scale = {0.6, 0.6};
 static const char hitbox_house[40][60] = {
     {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
     {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
@@ -49,15 +51,15 @@ static const char hitbox_city[60][120] = {
     {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
     {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
     {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
-    {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
     {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
     {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
     {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
@@ -92,8 +94,133 @@ static const char hitbox_city[60][120] = {
     {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
 };
 
+void draw_pokemon(game_t *game, sfVector2f pos2, int id, sfVector2f pos)
+{
+    game->pokerec.width = 500;
+    game->pokerec.height = 500;
+    if (id == 1) {
+        sfText_setString(game->name_text, "Salamwesh");
+        game->pokerec.left = 0;
+        game->pokerec.top = 0;
+    }
+    if (id == 2) {
+        sfText_setString(game->name_text, "Reptinsel");
+        game->pokerec.left = 0;
+        game->pokerec.top = 500;
+    }
+    if (id == 3) {
+        sfText_setString(game->name_text, "Dracofeuj");
+        game->pokerec.left = 0;
+        game->pokerec.top = 1000;
+    }
+    if (id == 4) {
+        sfText_setString(game->name_text, "Carapuceau");
+        game->pokerec.left = 500;
+        game->pokerec.top = 0;
+    }
+    if (id == 5) {
+        sfText_setString(game->name_text, "Thortank");
+        game->pokerec.left = 500;
+        game->pokerec.top = 1000;
+    }
+    if (id == 6) {
+        sfText_setString(game->name_text, "Bulbizarabe");
+        game->pokerec.left = 1000;
+        game->pokerec.top = 0;
+    }
+    if (id == 7) {
+        sfText_setString(game->name_text, "Herbizarabe");
+        game->pokerec.left = 1000;
+        game->pokerec.top = 500;
+    }
+    if (id == 8) {
+        sfText_setString(game->name_text, "Florizarabe");
+        game->pokerec.left = 1000;
+        game->pokerec.top = 1000;
+    }
+    if (id == 9) {
+        sfText_setString(game->name_text, "Rockaillou");
+        game->pokerec.left = 1500;
+        game->pokerec.top = 0;
+    }
+    if (id == 10) {
+        sfText_setString(game->name_text, "Gravalenchon");
+        game->pokerec.left = 1500;
+        game->pokerec.top = 500;
+    }
+    if (id == 11) {
+        sfText_setString(game->name_text, "Grolemur");
+        game->pokerec.left = 1500;
+        game->pokerec.top = 1000;
+    }
+    if (id == 12) {
+        sfText_setString(game->name_text, "Taupineur");
+        game->pokerec.left = 2000;
+        game->pokerec.top = 0;
+    }
+    if (id == 13) {
+        sfText_setString(game->name_text, "Triopineur");
+        game->pokerec.left = 2000;
+        game->pokerec.top = 500;
+    }
+    if (id == 14) {
+        sfText_setString(game->name_text, "Kippachu");
+        game->pokerec.left = 2500;
+        game->pokerec.top = 0;
+    }
+    if (id == 15) {
+        sfText_setString(game->name_text, "Gaylise");
+        game->pokerec.left = 3000;
+        game->pokerec.top = 0;
+    }
+    if (id == 16) {
+        sfText_setString(game->name_text, "Bekipansexuel");
+        game->pokerec.left = 3000;
+        game->pokerec.top = 500;
+    }
+    if (id == 17) {
+        sfText_setString(game->name_text, "Wejdedene");
+        game->pokerec.left = 3500;
+        game->pokerec.top = 0;
+    }
+    if (id == 18) {
+        sfText_setString(game->name_text, "Macrondoudou");
+        game->pokerec.left = 4000;
+        game->pokerec.top = 0;
+    }
+    if (id == 19) {
+        sfText_setString(game->name_text, "Grodoudoune");
+        game->pokerec.left = 4000;
+        game->pokerec.top = 500;
+    }
+    if (id == 20) {
+        sfText_setString(game->name_text, "Sabeurette");
+        game->pokerec.left = 4500;
+        game->pokerec.top = 0;
+    }
+    sfText_setPosition(game->name_text, pos2);
+    sfSprite_setPosition(game->sal, pos);
+    sfSprite_setTextureRect(game->sal, game->pokerec);
+}
+
+void set_pokemon_random(game_t *game, start_t *start)
+{
+    game->alea = -1;
+
+    srand(time(NULL));
+    game->alea = (rand() % (20)) + 1;
+}
+
 void init_world(game_t *game, start_t *start)
 {
+    sfVector2f tab = {600, 200};
+    game->pos_rect.x = 480;
+    game->k = 0;
+    game->pos_rect.y = 910;
+    game->pos_ball.x = 200;
+    game->pos_ball.y = 710;
+    game->j = 0;
+    game->pokemon = malloc(sizeof(pokemon_t) * 1000);
     sfSprite_setPosition(game->perso, midle_screen);
     sfSprite_setScale(game->perso, scale_game);
     sfSprite_setColor(game->perso, no_opacity);
@@ -111,8 +238,28 @@ void init_world(game_t *game, start_t *start)
         game->pos_x = 0;
         game->pos_y = 0;
     }
+    create_sprite("assets/tableau.png", &game->tab, &game->texture_tab, &tab);
+    create_sprite("assets/pokeball.png", &game->ball, &game->texture_ball, NULL);
+    create_sprite("assets/rect.png", &game->redrec, &game->texture_redrec, NULL);
     create_sprite("assets/menu.png", &game->menu, &game->texture_menu, NULL);
+    create_sprite("assets/fight.png", &game->fight, &game->texture_fight, NULL);
+    create_sprite("assets/pokemon.png", &game->sal, &game->texture_sal, NULL);
+    create_sprite("assets/heal box.png", &game->box, &game->texture_box, NULL);
+    create_sprite("assets/damage.png", &game->dmg, &game->texture_dmg, NULL);
+    sfSprite_setPosition(game->text_box, text_pos_seta);
+    sfSprite_setScale(game->text_box, text_scale);
     sfSprite_setTextureRect(game->perso, game->persorect);
+    if (game->count_rect == 6) {
+        game->pokemon[game->j].id = 6;
+    } else {
+        game->pokemon[game->j].id = game->count_rect + 1;
+    }
+    game->pokemon[game->j].level = 5;
+    game->pokemon[game->j].hp = 0;
+    game->dmgrect.left = 0;
+    game->dmgrect.top = 0;
+    game->dmgrect.height = 25;
+    game->dmgrect.width = 300;
 }
 
 void is_fight(start_t *start, game_t *game)
@@ -124,8 +271,15 @@ void is_fight(start_t *start, game_t *game)
             srand(time(NULL));
             alea = (rand() % (100));
         }
-        if (alea >= 0 && alea <= 10)
+        if (alea >= 0 && alea <= 20) {
             start->scene = FIGHT;
+            game->cbt = 0;
+            set_pokemon_random(game, start);
+            srand(time(NULL));
+            game->enemy_dmg = 0;
+            game->ally_dmg = 0;
+            game->alealv = (rand() % (30)) + 1;
+        }
     }
 }
 

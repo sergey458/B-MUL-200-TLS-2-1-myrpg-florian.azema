@@ -20,10 +20,47 @@ void manage_event(start_t *start, game_t *game)
         && start->scene == NEW_GAME_NAME && my_strcmp("Enter Name", start->saves->current_save) != 0) {
             is_new_game(start);
         }
+        if ((event.type == sfEvtKeyPressed && start->scene == FIGHT)) {
+            if (sfKeyboard_isKeyPressed(sfKeyLeft) == sfTrue && game->pos_rect.x != 480)
+                game->pos_rect.x -= 400;
+            if (sfKeyboard_isKeyPressed(sfKeyUp) == sfTrue && game->pos_rect.y != 910)
+                game->pos_rect.y -= 70;
+            if (sfKeyboard_isKeyPressed(sfKeyRight) == sfTrue && game->pos_rect.x != 880)
+                game->pos_rect.x += 400;
+            if (sfKeyboard_isKeyPressed(sfKeyDown) == sfTrue && game->pos_rect.y != 980)
+                game->pos_rect.y += 70;
+            if (sfKeyboard_isKeyPressed(sfKeyA) && game->pos_rect.x == 880 && game->pos_rect.y == 980) {
+                game->cbt = CAPTURE;
+            }
+            if (sfKeyboard_isKeyPressed(sfKeyA) && game->pos_rect.x == 880 && game->pos_rect.y == 910) {
+                game->cbt = SWAP;
+            }
+            if (sfKeyboard_isKeyPressed(sfKeyA) && game->pos_rect.x == 480 && game->pos_rect.y == 910) {
+                game->ally_dmg += (10 + (game->pokemon[game->k].level * 2));
+                game->pokemon[game->k].hp += (10 + (game->alealv * 2));
+            }
+        }
+        if (sfKeyboard_isKeyPressed(sfKeyRight) == sfTrue && game->cbt == SWAP && game->k != game->j) {
+            game->k++;
+        }
+        if (sfKeyboard_isKeyPressed(sfKeyLeft) == sfTrue && game->cbt == SWAP && game->k != 0) {
+            game->k--;
+        }
+        if (sfKeyboard_isKeyPressed(sfKeyE) == sfTrue && game->cbt == SWAP) {
+            game->cbt = SELECT;
+        }
         if ((event.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyEnter) == sfTrue) && start->scene == WORLD)
             start->scene = MENU;
         if (event.type == sfEvtKeyPressed && game->status == NAME) {
             manage_key(event.key.code, game->name);
+        }
+        if (event.type == sfEvtKeyPressed && game->status == START_AVENTURE) {
+            if (sfKeyboard_isKeyPressed(sfKeyLeft) == sfTrue && game->count_rect != 0) {
+                game->count_rect -= 3;
+            }
+            if (sfKeyboard_isKeyPressed(sfKeyRight) == sfTrue && game->count_rect != 6) {
+                game->count_rect += 3;
+            }
         }
         if (event.type == sfEvtKeyPressed && start->scene == WORLD) {
             if (sfKeyboard_isKeyPressed(sfKeyLeft) == sfTrue || sfKeyboard_isKeyPressed(sfKeyRight) == sfTrue

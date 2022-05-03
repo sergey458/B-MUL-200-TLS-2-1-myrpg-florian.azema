@@ -31,6 +31,12 @@
         HOUSE_START,
         CITY,
     };
+    enum fight_status_s {
+        SELECT,
+        CAPTURE,
+        SWAP,
+        ATTACK,
+    };
     typedef struct saves_s {
         char *save_file;
         sfText *saveText;
@@ -74,9 +80,37 @@
         buttons_t *buttons;
         saves_t *saves;
     } start_t;
+    typedef struct pokemon {
+        int rect;
+        int id;
+        int xp;
+        float level;
+        int hp;
+        int hp_max;
+        int attack;
+        int defense;
+        int name;
+    } pokemon_t;
     typedef struct game_s {
+        sfSprite *dmg;
+        sfTexture *texture_dmg;
+        sfIntRect dmgrect;
+        pokemon_t *pokemon;
+        sfIntRect pokerec;
+        sfSprite *redrec;
+        sfTexture *texture_redrec;
+        sfSprite *tab;
+        sfTexture *texture_tab;
         sfSprite *perso;
         sfTexture *texture_perso;
+        sfSprite *fight;
+        sfTexture *texture_box;
+        sfSprite *ball;
+        sfTexture *texture_ball;
+        sfSprite *box;
+        sfTexture *texture_fight;
+        sfSprite *sal;
+        sfTexture *texture_sal;
         sfSprite *menu;
         sfIntRect menurect;
         sfTexture *texture_menu;
@@ -94,14 +128,23 @@
         sfText *prestext;
         sfText *name_text;
         sfFont *pokefont;
+        sfVector2f pos_rect;
+        float ally_dmg;
+        float enemy_dmg;
+        int j;
+        int count_rect;
         int load;
+        int k;
         int sexe_perso;
         int text_char;
         int persoleft;
+        int alea;
         float text_s;
         int count;
         int pos_x;
         int pos_y;
+        float alealv;
+        int aleacap;
         int stats;
         char name[15];
         sfClock *text_c;
@@ -113,8 +156,10 @@
         char display[2048];
         char stock[2048];
         sfVector2f pos;
+        sfVector2f pos_ball;
         enum start_status_s status;
         enum map_pos_s map;
+        enum fight_status_s cbt;
         int i;
     } game_t;
 #endif
