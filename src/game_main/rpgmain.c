@@ -33,7 +33,7 @@ char *inser_str(char *str, char *str2, int n)
 
 void save_game(game_t *game, start_t *start)
 {
-    const char* filename = "assets/save.txt";
+    const char *filename = "assets/save.txt";
     int fd = open(filename, O_WRONLY);
     int i = strlen(start->saves->save_file);
 
@@ -159,7 +159,7 @@ char *put_save(start_t *start)
     return temp;
 }
 
-void  reset_perso(game_t *game, start_t *start)
+void reset_perso(game_t *game, start_t *start)
 {
     sfVector2f scale_base = {1, 1};
     sfVector2f midle = {950, 480};
@@ -406,7 +406,7 @@ void my_rpg(void)
         draw_map(game, start);
         draw_perso(game, start);
         menu_detect(game, start);
-        fight_start(game,start);
+        fight_start(game, start);
         sfRenderWindow_display(start->my_rpg);
     }
 }

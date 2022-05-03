@@ -73,7 +73,6 @@ void u_to_z(sfKeyCode code, char *str)
         str[my_strlen(str)] = ' ';
 }
 
-
 void manage_key (sfKeyCode code, char *str)
 {
     if (strlen(str) <= 10) {

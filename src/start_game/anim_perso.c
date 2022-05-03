@@ -292,7 +292,6 @@ void anim_perso(game_t *game)
     if (game->perso_s >= 0.07 && game->is_anim != 0 && game->map == HOUSE_START) {
         game->persorect.left += 65;
         if (i == 0) {
-            
             if (game->is_anim == 1 && hitbox_house[16 - (game->pos_y / 32)][29 - (game->pos_x / 32)] != 'O')
                 k = 1;
             if (game->is_anim == 4 && hitbox_house[17 - (game->pos_y / 32)][30 - (game->pos_x / 32)] != 'O')

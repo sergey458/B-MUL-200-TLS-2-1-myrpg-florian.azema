@@ -59,9 +59,8 @@ void start_game(start_t *start)
         my_strcpy(start->saves->current_save, "Enter Name");
         start->scene = NEW_GAME_NAME;
         sfText_setString(start->saves->saveText, start->saves->current_save);
-    } else {
+    } else
         start->saves->load_save = 1;
-    }
 }
 
 void is_start_prev_pressed(start_t *start)

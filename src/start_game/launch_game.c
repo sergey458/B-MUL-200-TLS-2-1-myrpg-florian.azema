@@ -19,7 +19,7 @@ static const sfVector2f text_pos_set_str = {820, 455};
 static const char start_text[] = "Bonjour !\nc'est un Plaisir de te rencontrer, mon nom est jhon\n\
 Mais tout le monde m'appelle professeur #Avant de commencer, c'est le debut d'une aventure\n\
 Si tu as besoin de conseils, je suis tout a fait apte\na t'en donner !#Assez parlez de moi, parlons\
- un peu de toi :\nEs tu un garcon ? \n ou bien une fille ?# Daccord je vois vu ta tete j'aurais cru l'inverse\n\
+un peu de toi :\nEs tu un garcon ? \n ou bien une fille ?# Daccord je vois vu ta tete j'aurais cru l'inverse\n\
 bon dit moi c'est quoi ton petit nom ?\n appuie sur entree pour valider@ Ok je vois tes parents ne t'aimes pas\n\
 pour que tu portes un nom aussi pourris\n Bref quel esclave veux tu, appuie sur entree@ :D:D";
 
@@ -48,12 +48,10 @@ void text_display(game_t *game, start_t *start)
         memset(&game->stock, 0, sizeof(game->stock));
         game->text_char++;
     }
-    if (game->text_char == 226) {
+    if (game->text_char == 226)
         game->status = GENDER;
-    }
-    if (game->text_char == 310) {
+    if (game->text_char == 310)
         game->status = NAME;
-    }
     sfText_setColor(game->prestext, sfBlack);
     sfRenderWindow_drawText(start->my_rpg, game->prestext, NULL);
 }
@@ -110,17 +108,14 @@ void display_boy(game_t *game)
         game->persorect.left += 140;
         sfClock_restart(game->perso_c);
     }
-    if (sfKeyboard_isKeyPressed(sfKeyLeft) == sfTrue) {
+    if (sfKeyboard_isKeyPressed(sfKeyLeft) == sfTrue)
         game->sexe_perso = 0;
-    }
-    if (sfKeyboard_isKeyPressed(sfKeyRight) == sfTrue) {
+    if (sfKeyboard_isKeyPressed(sfKeyRight) == sfTrue)
         game->sexe_perso = 510;
-    }
-    if (game->sexe_perso == 510) {
+    if (game->sexe_perso == 510)
         sfSprite_setColor(game->perso, opacity);
-    } else {
+    else
         sfSprite_setColor(game->perso, opacity_base);
-    }
 }
 
 void display_girl_boy(game_t *game, start_t *start)
@@ -134,11 +129,10 @@ void display_girl_boy(game_t *game, start_t *start)
     sfSprite_setPosition(game->perso, boy_pos);
     sfSprite_setTextureRect(game->perso, game->persorect);
     sfRenderWindow_drawSprite(start->my_rpg, game->perso, NULL);
-    if (game->sexe_perso == 0) {
+    if (game->sexe_perso == 0)
         sfSprite_setColor(game->perso, opacity);
-    } else {
+    else
         sfSprite_setColor(game->perso, opacity_base);
-    }
     girl_set(game, start);
 }
 
@@ -154,25 +148,25 @@ void choose_slave(start_t *start, game_t *game)
     game->pokerec.height = 500;
     sfSprite_setTextureRect(game->sal, game->pokerec);
     sfSprite_setPosition(game->sal, pos1);
-    if (game->count_rect == 0) {
+    if (game->count_rect == 0)
         sfSprite_setColor(game->sal, opacity_base);
-    } else
+    else
         sfSprite_setColor(game->sal, opacity);
     sfRenderWindow_drawSprite(start->my_rpg, game->sal, NULL);
     game->pokerec.left = 500;
     sfSprite_setTextureRect(game->sal, game->pokerec);
     sfSprite_setPosition(game->sal, pos2);
-    if (game->count_rect == 3) {
+    if (game->count_rect == 3)
         sfSprite_setColor(game->sal, opacity_base);
-    } else
+    else
         sfSprite_setColor(game->sal, opacity);
     sfRenderWindow_drawSprite(start->my_rpg, game->sal, NULL);
     game->pokerec.left = 1000;
     sfSprite_setTextureRect(game->sal, game->pokerec);
     sfSprite_setPosition(game->sal, pos3);
-    if (game->count_rect == 6) {
+    if (game->count_rect == 6)
         sfSprite_setColor(game->sal, opacity_base);
-    } else
+    else
         sfSprite_setColor(game->sal, opacity);
     sfRenderWindow_drawSprite(start->my_rpg, game->sal, NULL);
     pos1.x += 100;
@@ -199,14 +193,12 @@ void game_launch(game_t *game, start_t *start)
             game->load = -1;
             init_game(game);
         }
-        if (game->status == PROF) {
+        if (game->status == PROF)
             sfRenderWindow_drawSprite(start->my_rpg, game->chen, NULL);
-        } if (game->status == GENDER) {
+        if (game->status == GENDER)
             display_girl_boy(game, start);
-        }
-        if (game->status == NAME) {
+        if (game->status == NAME)
             choose_name(start, game);
-        }
         if (game->status == START_AVENTURE)
             choose_slave(start, game);
         sfRenderWindow_drawSprite(start->my_rpg, game->text_box, NULL);

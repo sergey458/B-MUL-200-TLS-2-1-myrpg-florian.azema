@@ -16,7 +16,7 @@ int fill_strtab(char **array)
     buffer = malloc(sizeof(char) * 1000);
     fd = fopen(filename, "r");
     fread (buffer, 1, 1000, fd);
-    array = my_str_to_word_array(buffer); 
+    array = my_str_to_word_array(buffer);
     printf("%s\n", array[2]);
     return 0;
 }
