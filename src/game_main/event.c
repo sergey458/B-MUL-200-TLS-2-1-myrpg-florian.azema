@@ -81,7 +81,7 @@ void manage_event(start_t *start, game_t *game)
                 game->pos_rect.y -= 70;
         }
         if (event.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyEscape) == sfTrue)
-            //sfRenderWindow_close(start->my_rpg);
+            sfRenderWindow_close(start->my_rpg);
         manage_event2(start, game, event);
     }
 }

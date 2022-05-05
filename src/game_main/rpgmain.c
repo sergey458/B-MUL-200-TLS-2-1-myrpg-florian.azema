@@ -37,6 +37,8 @@ void save_game(game_t *game, start_t *start)
     int fd = open(filename, O_WRONLY);
     int i = my_strlen(start->saves->save_file);
 
+    if (fd == -1)
+        return 1;
     start->saves->carac = 0;
     if (start->saves->carac = my_strcmpn(start->saves->current_save, start->saves->save_file, start->saves->carac) == -1) {
         start->saves->save_file = strncpd(start->saves->save_file, "SAVE NAME:", i);
@@ -425,7 +427,6 @@ int my_rpg(void)
         fight_start(game, start);
         sfRenderWindow_display(start->my_rpg);
     }
-    return 0;
 }
 
 int helper(int ac, char **argv)

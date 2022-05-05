@@ -313,6 +313,8 @@ void draw_map(game_t *game, start_t *start)
     static char buff[100000];
     int fd = 0;
 
+    if (fd == -1)
+        return 1;
     if (game->stats != -1 && start->scene == WORLD) {
         init_world(game, start);
         game->pos.x = 0;

@@ -59,7 +59,6 @@ int create_scene_start(start_t *start)
     start->clouds->cloud_s = 0;
     start->birds->bird_s = 0;
     start->birds->bird_rect = bird_rect_create(start->birds->bird_rect);
-    return 0;
 }
 
 int init_start(start_t *start, game_t *game)
@@ -80,7 +79,6 @@ int init_start(start_t *start, game_t *game)
     start->saves->load_save = 0;
     if (create_scene_start(start) == 84)
         return 84;
-    return 0;
 }
 
 void handle_start_menu(start_t *start)

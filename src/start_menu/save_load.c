@@ -41,6 +41,8 @@ void init_save(start_t *start)
     char buff[256];
     int fd = open("assets/save.txt", O_RDONLY);
 
+    if (fd == -1)
+        return 1;
     for (int j = 1; j != -1 && j != 0;) {
         j = read(fd, buff, 256);
         if (j != -1) {
