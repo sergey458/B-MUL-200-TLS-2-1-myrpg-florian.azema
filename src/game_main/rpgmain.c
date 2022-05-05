@@ -37,8 +37,6 @@ void save_game(game_t *game, start_t *start)
     int fd = open(filename, O_WRONLY);
     int i = my_strlen(start->saves->save_file);
 
-    if (fd == -1)
-        return 1;
     start->saves->carac = 0;
     if (start->saves->carac = my_strcmpn(start->saves->current_save, start->saves->save_file, start->saves->carac) == -1) {
         start->saves->save_file = strncpd(start->saves->save_file, "SAVE NAME:", i);
@@ -408,12 +406,12 @@ void load_save(game_t *game, start_t *start)
     }
 }
 
-void my_rpg(void)
+int my_rpg(void)
 {
     start_t *start = malloc(sizeof(start_t));
     game_t *game = malloc(sizeof(game_t));
 
-    if (init_start(start, game) == 84);
+    if (init_start(start, game) == 84)
         return 84;
     while (sfRenderWindow_isOpen(start->my_rpg)) {
         sfRenderWindow_clear(start->my_rpg, sfBlack);
@@ -427,6 +425,7 @@ void my_rpg(void)
         fight_start(game, start);
         sfRenderWindow_display(start->my_rpg);
     }
+    return 0;
 }
 
 int helper(int ac, char **argv)
