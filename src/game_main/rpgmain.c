@@ -19,7 +19,7 @@ char *inser_str(char *str, char *str2, int n)
 {
     int j = n;
     int i = n;
-    char *temp = malloc(sizeof(char) * strlen(str));
+    char *temp = malloc(sizeof(char) * my_strlen(str));
 
     for (; str[j] != '\n'; j++);
     for (int k = 0; str[j] != '\0';j++, k++)
@@ -35,14 +35,16 @@ void save_game(game_t *game, start_t *start)
 {
     const char *filename = "assets/save.txt";
     int fd = open(filename, O_WRONLY);
-    int i = strlen(start->saves->save_file);
+    int i = my_strlen(start->saves->save_file);
 
+    if (fd == -1)
+        return 1;
     start->saves->carac = 0;
     if (start->saves->carac = my_strcmpn(start->saves->current_save, start->saves->save_file, start->saves->carac) == -1) {
         start->saves->save_file = strncpd(start->saves->save_file, "SAVE NAME:", i);
         i += 10;
         start->saves->save_file = strncpd(start->saves->save_file, start->saves->current_save, i);
-        i += strlen(start->saves->current_save);
+        i += my_strlen(start->saves->current_save);
         start->saves->save_file = strncpd(start->saves->save_file, "\nSEXE:\nPOSX:\nPOSY:\nSCENE1:\nSCENE2:\n", i);
         i += 25;
     }
@@ -71,7 +73,7 @@ void save_game(game_t *game, start_t *start)
     }
     start->saves->carac += my_strlen(my_itoa(game->stats));
     start->saves->save_file[start->saves->carac + 1] = '\0';
-    write(fd, start->saves->save_file, strlen(start->saves->save_file));
+    write(fd, start->saves->save_file, my_strlen(start->saves->save_file));
     close(fd);
 }
 
@@ -195,6 +197,8 @@ void fight_start(game_t *game, start_t *start)
         sfRenderWindow_drawSprite(start->my_rpg, game->fight, NULL);
     }
     if (start->scene == FIGHT && game->cbt == SELECT) {
+        if (game->pokemon[game->k].hp - (game->pokemon[game->k].level * 10 + 100)  >= 0)
+            game->cbt = SWAP;
         game->enemy_dmg = game->pokemon[game->k].hp;
         draw_pokemon(game, pos2, game->pokemon[game->k].id, sal_pos);
         sfRenderWindow_drawSprite(start->my_rpg, game->box, NULL);
@@ -261,6 +265,10 @@ void fight_start(game_t *game, start_t *start)
         sfSprite_setTextureRect(game->dmg, game->dmgrect);
         sfSprite_setPosition(game->dmg, pos_dmg);
         sfRenderWindow_drawSprite(start->my_rpg, game->dmg, NULL);
+        if (game->ally_dmg - (game->alealv * 10 + 100) >= 0) {
+            start->scene = WORLD;
+            game->pokemon[game->k].level += 3;
+        }
     }
     if (start->scene == FIGHT && game->cbt == CAPTURE) {
         if (i == 0) {
@@ -359,6 +367,15 @@ void fight_start(game_t *game, start_t *start)
         sfText_setString(game->name_text, my_strcat(lv, my_itoa(game->pokemon[game->k].level)));
         sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
         sfSprite_setScale(game->sal, basic_scale);
+        for (int i = 0; i != game->j + 1; i++) {
+            if (game->pokemon[game->i].hp - (game->pokemon[game->i].level * 10 + 100) >= 0) {
+                break;
+            }
+            if (game->i == game->j - 1) {
+                start->scene = WORLD;
+                game->cbt = SELECT;
+            }
+        }
     }
 }
 
@@ -396,7 +413,8 @@ void my_rpg(void)
     start_t *start = malloc(sizeof(start_t));
     game_t *game = malloc(sizeof(game_t));
 
-    init_start(start, game);
+    if (init_start(start, game) == 84);
+        return 84;
     while (sfRenderWindow_isOpen(start->my_rpg)) {
         sfRenderWindow_clear(start->my_rpg, sfBlack);
         load_save(game, start);

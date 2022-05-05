@@ -163,6 +163,20 @@ int draw_tile_element(game_t *game, start_t *start, char *buff, int i)
         sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
         i += 2;
     }
+    if (buff[i] == 'b' && buff[i + 1] == '8') {
+        game->insiderect.left = 0;
+        game->insiderect.top = 300;
+        game->insiderect.height = 70;
+        game->insiderect.width = 70;
+        game->pos.y -= 40;
+        game->pos.x -= 40;
+        sfSprite_setPosition(game->inside, game->pos);
+        game->pos.y += 40;
+        game->pos.x += 40;
+        sfSprite_setTextureRect(game->inside, game->insiderect);
+        sfRenderWindow_drawSprite(start->my_rpg, game->inside, NULL);
+        i += 2;
+    }
     return i;
 }
 
@@ -299,6 +313,8 @@ void draw_map(game_t *game, start_t *start)
     static char buff[100000];
     int fd = 0;
 
+    if (fd == -1)
+        return 1;
     if (game->stats != -1 && start->scene == WORLD) {
         init_world(game, start);
         game->pos.x = 0;

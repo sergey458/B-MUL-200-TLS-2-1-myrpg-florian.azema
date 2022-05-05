@@ -38,7 +38,7 @@ sfIntRect bird_rect_create(sfIntRect rect)
     return (rect);
 }
 
-void create_scene_start(start_t *start)
+int create_scene_start(start_t *start)
 {
     create_sprite("assets/start_menu_background.jpg", &start->menu_background,
     &start->texture_menu_background, NULL);
@@ -52,7 +52,8 @@ void create_scene_start(start_t *start)
     &start->buttons->texture_button_start, NULL);
     bird_pos_set(start);
     sfSprite_setScale(start->buttons->button_start, scale_button);
-    gen_sound(start->buttons);
+    if (gen_sound(start->buttons) == 84)
+        return 84;
     start->clouds->cloud_c = sfClock_create();
     start->birds->bird_c = sfClock_create();
     start->clouds->cloud_s = 0;
@@ -60,7 +61,7 @@ void create_scene_start(start_t *start)
     start->birds->bird_rect = bird_rect_create(start->birds->bird_rect);
 }
 
-void init_start(start_t *start, game_t *game)
+int init_start(start_t *start, game_t *game)
 {
     sfVideoMode mode = {window_width, window_height, bits_per_pixel};
 
@@ -76,7 +77,8 @@ void init_start(start_t *start, game_t *game)
     start->my_rpg = sfRenderWindow_create(mode, "my_rpg", sfClose | sfFullscreen, NULL);
     start->scene = START_MENU;
     start->saves->load_save = 0;
-    create_scene_start(start);
+    if (create_scene_start(start) == 84)
+        return 84;
 }
 
 void handle_start_menu(start_t *start)

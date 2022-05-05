@@ -7,9 +7,14 @@
 
 #include "rpg.h"
 
-void gen_sound(buttons_t *button)
+int gen_sound(buttons_t *button)
 {
     button->soundbuffer = sfSoundBuffer_createFromFile("assets/click.ogg");
+    if (button->soundbuffer == NULL) {
+        my_printf("bonjour monsieur l'aer\n");
+        return 84;
+    }
     button->sound = sfSound_create();
     sfSound_setBuffer(button->sound, button->soundbuffer);
+    return 0;
 }

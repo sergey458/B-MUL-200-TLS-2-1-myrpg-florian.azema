@@ -43,7 +43,7 @@ void manage_event3(start_t *start, game_t *game, sfEvent event)
 
 void manage_event2(start_t *start, game_t *game, sfEvent event)
 {
-    if ((event.type == sfEvtKeyPressed && start->scene == FIGHT)) {
+    if ((event.type == sfEvtKeyPressed && start->scene == FIGHT && game->cbt != SWAP)) {
         if (sfKeyboard_isKeyPressed(sfKeyRight) == sfTrue && game->pos_rect.x != 880)
             game->pos_rect.x += 400;
         if (sfKeyboard_isKeyPressed(sfKeyDown) == sfTrue && game->pos_rect.y != 980)
@@ -80,6 +80,8 @@ void manage_event(start_t *start, game_t *game)
             if (sfKeyboard_isKeyPressed(sfKeyUp) == sfTrue && game->pos_rect.y != 910)
                 game->pos_rect.y -= 70;
         }
+        if (event.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyEscape) == sfTrue)
+            sfRenderWindow_close(start->my_rpg);
         manage_event2(start, game, event);
     }
 }
