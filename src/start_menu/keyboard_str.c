@@ -11,8 +11,6 @@ void a_to_z(sfKeyCode code, char *str, char *tab, int i)
 {
     if (code == (i))
         str[my_strlen(str)] = tab[i];
-    if (code == (sfKeySpace))
-        str[my_strlen(str)] = ' ';
 }
 
 

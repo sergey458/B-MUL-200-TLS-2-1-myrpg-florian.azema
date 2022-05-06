@@ -7,6 +7,11 @@
 
 #include "rpg.h"
 
+
+static const char str[] = "Bonjour, je suis maitre nico tu me \nregarde mal tu cherche la bagarre ?\n viens te battre";
+static const char str2[] = "Salut aventurier possede 6 pokemons\net je te donnerai une surprise";
+static const char str3[] = "Ok tu es suffisament fort maintenant\n prend mon pokemon pour t'aider à\nbattre maître nico le mechant pedago";
+
 char *strncpd(char *str, char *str2, int n)
 {
     for (int i = n, j = 0; str2[j] != '\0'; i++, j++) {
@@ -85,6 +90,7 @@ void menu_detect(game_t *game, start_t *start)
     sfVector2f pos_resume = {1485, 560};
     sfVector2f pos_equipe = {1300, 463};
     sfVector2f pos_menu = {1485, 463};
+    sfVector2f postext = {300, 900};
 
     if (start->scene == MENU && game->cbt != SWAP) {
         if (sfKeyboard_isKeyPressed(sfKeyLeft) == sfTrue)
@@ -129,6 +135,28 @@ void menu_detect(game_t *game, start_t *start)
         sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
         sfText_setString(game->name_text, "Menu");
         sfText_setPosition(game->name_text, pos_menu);
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+    }
+    if (start->scene == BOSS) {
+        sfText_setString(game->name_text, str);
+        sfText_setPosition(game->name_text, postext);
+        sfRenderWindow_drawSprite(start->my_rpg, game->text_box, NULL);
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+    }
+    if (game->quest == 1 || game->quest == 2 && start->scene == QUETE) {
+        sfText_setString(game->name_text, str3);
+        sfText_setPosition(game->name_text, postext);
+        sfRenderWindow_drawSprite(start->my_rpg, game->text_box, NULL);
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+        game->pokemon[game->j].level = 50;
+        game->pokemon[game->j].id = 16;
+        game->j++;
+        game->quest = 2;
+    }
+    if (start->scene == QUETE && game->quest == 0) {
+        sfText_setString(game->name_text, str2);
+        sfText_setPosition(game->name_text, postext);
+        sfRenderWindow_drawSprite(start->my_rpg, game->text_box, NULL);
         sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
     }
 }
@@ -193,12 +221,22 @@ void fight_start(game_t *game, start_t *start)
     char str1[400] = "/";
     char str2[64] = "/";
     char str[100] = "Lv.";
+
+    if (game->quest == 0 && game->j >= 6) {
+        game->quest = 1;
+    }
     if (start->scene == FIGHT) {
         sfRenderWindow_drawSprite(start->my_rpg, game->fight, NULL);
+        if (game->death == game->j + 1) {
+            start->scene = WORLD;
+            game->cbt = SELECT;
+        }
     }
     if (start->scene == FIGHT && game->cbt == SELECT) {
-        if (game->pokemon[game->k].hp - (game->pokemon[game->k].level * 10 + 100)  >= 0)
+        if (game->pokemon[game->k].hp - (game->pokemon[game->k].level * 10 + 100) >= 0) {
             game->cbt = SWAP;
+            game->death += 1;
+        }
         game->enemy_dmg = game->pokemon[game->k].hp;
         draw_pokemon(game, pos2, game->pokemon[game->k].id, sal_pos);
         sfRenderWindow_drawSprite(start->my_rpg, game->box, NULL);
@@ -241,7 +279,8 @@ void fight_start(game_t *game, start_t *start)
         i = 0;
         sfText_setPosition(game->name_text, action_pos);
         sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
-        if (sfKeyboard_isKeyPressed(sfKeyA) && game->pos_rect.x == 480 && game->pos_rect.y == 980)
+        if (sfKeyboard_isKeyPressed(sfKeyA) && game->pos_rect.x == 480 && game->pos_rect.y == 980
+        && game->alealv <= 50)
             start->scene = WORLD;
         sfSprite_setPosition(game->redrec, game->pos_rect);
         sfRenderWindow_drawSprite(start->my_rpg, game->redrec, NULL);
@@ -344,6 +383,7 @@ void fight_start(game_t *game, start_t *start)
             } else {
                 sfText_setString(game->name_text, "Capture rate, reessaie !");
                 if (sfKeyboard_isKeyPressed(sfKeyA) == sfTrue) {
+                    game->pokemon[game->k].hp += (5 + (game->alealv));
                     reset_perso(game, start);
                     game->cbt = SELECT;
                 }
@@ -353,6 +393,8 @@ void fight_start(game_t *game, start_t *start)
     }
     if (game->cbt == SWAP) {
         char lv[10] = "Lv.";
+        char hp[20] = "hp: ";
+        char atk[20] = "dmg: ";
         sfVector2f sprite_scale = {0.3, 0.3};
         sfVector2f basic_scale = {1, 1};
         sfVector2f sprite_pos = {750, 400};
@@ -367,15 +409,16 @@ void fight_start(game_t *game, start_t *start)
         sfText_setString(game->name_text, my_strcat(lv, my_itoa(game->pokemon[game->k].level)));
         sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
         sfSprite_setScale(game->sal, basic_scale);
-        for (int i = 0; i != game->j + 1; i++) {
-            if (game->pokemon[game->i].hp - (game->pokemon[game->i].level * 10 + 100) >= 0) {
-                break;
-            }
-            if (game->i == game->j - 1) {
-                start->scene = WORLD;
-                game->cbt = SELECT;
-            }
-        }
+        name_pos.y += 40;
+        sfText_setString(game->name_text, my_strcat(hp, my_itoa(game->pokemon[game->k].level * 10 + 100) - game->pokemon[game->k].hp));
+        sfText_setPosition(game->name_text, name_pos);
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+        name_pos.y += 40;
+        sfText_setString(game->name_text, my_strcat(atk, my_itoa((10 + (game->pokemon[game->k].level * 2)))));
+        sfText_setPosition(game->name_text, name_pos);
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+        if (game->death == game->j + 1)
+            start->scene = WORLD;
     }
 }
 

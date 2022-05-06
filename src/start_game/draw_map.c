@@ -177,6 +177,34 @@ int draw_tile_element(game_t *game, start_t *start, char *buff, int i)
         sfRenderWindow_drawSprite(start->my_rpg, game->inside, NULL);
         i += 2;
     }
+    if (buff[i] == 'b' && buff[i + 1] == '9') {
+        game->extrect.left = 300;
+        game->extrect.top = 0;
+        game->extrect.height = 70;
+        game->extrect.width = 60;
+        game->pos.y -= 40;
+        game->pos.x -= 10;
+        sfSprite_setPosition(game->ext, game->pos);
+        game->pos.y += 40;
+        game->pos.x += 10;
+        sfSprite_setTextureRect(game->ext, game->extrect);
+        sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
+        i += 2;
+    }
+    if (buff[i] == 'b' && buff[i + 1] == 'a') {
+        game->extrect.left = 400;
+        game->extrect.top = 0;
+        game->extrect.height = 70;
+        game->extrect.width = 60;
+        game->pos.y -= 40;
+        game->pos.x -= 10;
+        sfSprite_setPosition(game->ext, game->pos);
+        game->pos.y += 40;
+        game->pos.x += 10;
+        sfSprite_setTextureRect(game->ext, game->extrect);
+        sfRenderWindow_drawSprite(start->my_rpg, game->ext, NULL);
+        i += 2;
+    }
     return i;
 }
 
@@ -194,7 +222,8 @@ void draw_element(char *buff, game_t *game, start_t *start)
 {
     int i = 0;
 
-    if ((start->scene == WORLD || start->scene == MENU)) {
+    if ((start->scene == WORLD || start->scene == MENU || start->scene == BOSS
+    || start->scene == QUETE)) {
         game->pos.x = game->pos_x;
         game->pos.y = game->pos_y;
         for (i = 0; i != my_strlen(buff) && buff[i] != '\0';) {
@@ -315,7 +344,8 @@ void draw_map(game_t *game, start_t *start)
 
     if (fd == -1)
         return 1;
-    if (game->stats != -1 && start->scene == WORLD) {
+    if (game->stats != -1 && game->stats != 6 && game->stats != 7
+    && (start->scene == WORLD || start->scene == BOSS)) {
         init_world(game, start);
         game->pos.x = 0;
         game->pos.y = 0;

@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2021
 ** my_putstr
 ** File description:
-** putstr
+** str
 */
 
 #include <unistd.h>

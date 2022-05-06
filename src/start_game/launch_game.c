@@ -20,8 +20,8 @@ static const char start_text[] = "Bonjour !\nc'est un Plaisir de te rencontrer, 
 Mais tout le monde m'appelle professeur #Avant de commencer, c'est le debut d'une aventure\n\
 Si tu as besoin de conseils, je suis tout a fait apte\na t'en donner !#Assez parlez de moi, parlons\
 un peu de toi :\nEs tu un garcon ? \n ou bien une fille ?# Daccord je vois vu ta tete j'aurais cru l'inverse\n\
-bon dit moi c'est quoi ton petit nom ?\n appuie sur entree pour valider@ Ok je vois tes parents ne t'aimes pas\n\
-pour que tu portes un nom aussi pourris\n Bref quel esclave veux tu, appuie sur entree@ :D:D";
+bon dit moi c'est quoi ton petit nom ?\n appuie sur entree pour valider@ Tu as pour quete de vaincre maitre nico\n pour ca il te faut un esclave\
+\nBref quel esclave veux tu, appuie sur entree@ :D:D";
 
 void text_display2(game_t *game, start_t *start)
 {

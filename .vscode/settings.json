@@ -3,6 +3,7 @@
         "my_strcmpd": "c",
         "stat.h": "c",
         "typeinfo": "c",
-        "rpg.h": "c"
+        "rpg.h": "c",
+        "my.h": "c"
     }
 }

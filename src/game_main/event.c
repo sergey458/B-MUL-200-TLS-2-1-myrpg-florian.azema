@@ -18,6 +18,30 @@ void manage_event4(start_t *start, game_t *game, sfEvent event)
         manage_key(event.key.code, start->saves->current_save);
         sfText_setString(start->saves->saveText, start->saves->current_save);
     }
+    if (event.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyA) ==
+     sfTrue && start->scene == BOSS) {
+        start->scene = FIGHT;
+        game->cbt = SELECT;
+        game->cbt = 0;
+        game->enemy_dmg = 0;
+        game->ally_dmg = 0;
+        set_pokemon_random(game, start);
+    }
+    if (event.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyA) ==
+     sfTrue && start->scene == QUETE) {
+        start->scene = WORLD;
+    }
+    if (event.type == sfEvtKeyPressed && game->alealv >= 50 &&
+    sfKeyboard_isKeyPressed(sfKeyA)== sfTrue && game->map == CITY
+    && start->scene == WORLD) {
+        start->scene = BOSS;
+    }
+    if (event.type == sfEvtKeyPressed &&
+    sfKeyboard_isKeyPressed(sfKeyA)== sfTrue && game->map == CITY
+    && start->scene == WORLD && game->stats == 6) {
+        game->stats = 7;
+        start->scene = QUETE;
+    }
 }
 
 void manage_event3(start_t *start, game_t *game, sfEvent event)
@@ -38,6 +62,8 @@ void manage_event3(start_t *start, game_t *game, sfEvent event)
         if (sfKeyboard_isKeyPressed(sfKeyRight) == sfTrue && game->count_rect != 6)
             game->count_rect += 3;
     }
+    if (event.type == sfEvtClosed)
+        sfRenderWindow_close(start->my_rpg);
     manage_event4(start, game, event);
 }
 
@@ -48,7 +74,8 @@ void manage_event2(start_t *start, game_t *game, sfEvent event)
             game->pos_rect.x += 400;
         if (sfKeyboard_isKeyPressed(sfKeyDown) == sfTrue && game->pos_rect.y != 980)
             game->pos_rect.y += 70;
-        if (sfKeyboard_isKeyPressed(sfKeyA) && game->pos_rect.x == 880 && game->pos_rect.y == 980) {
+        if (sfKeyboard_isKeyPressed(sfKeyA) && game->pos_rect.x == 880 && game->pos_rect.y == 980
+        && game->alealv <= 50 && game->j <= 10) {
             game->cbt = CAPTURE;
         }
         if (sfKeyboard_isKeyPressed(sfKeyA) && game->pos_rect.x == 880 && game->pos_rect.y == 910)
@@ -81,7 +108,7 @@ void manage_event(start_t *start, game_t *game)
                 game->pos_rect.y -= 70;
         }
         if (event.type == sfEvtKeyPressed && sfKeyboard_isKeyPressed(sfKeyEscape) == sfTrue)
-            sfRenderWindow_close(start->my_rpg);
+            start->scene = MENU;
         manage_event2(start, game, event);
     }
 }

@@ -36,11 +36,11 @@ static const char hitbox_house[40][60] = {
     {"OOOOOOOOOOOOOXXXXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
     {"OOOOOOOOOOOOOXXXXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
     {"OOOOOOOOOOOOOXXXXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
-    {"OOOOOOOOOOOOOXXXXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
-    {"OOOOOOOOOOOOOXXXXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
-    {"OOOOOOOOOOOOBOXXXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
-    {"OOOOOOOOOOOOBOXXXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
-    {"OOOOOOOOOOOOBBOOOOOOOOOXXXOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOBBBXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOBBBXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOOBBXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOOBBXXXXXXXXXXXXXXXXXXXXXOOOOOOOOOOOOOOOOOOOO"},
+    {"OOOOOOOOOOOOOOOOOOOOOOOXXXOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
     {"OOOOOOOOOOOOOOOOOOOOOOOXXXOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
     {"OOOOOOOOOOOOOOOOOOOOOOOAAAOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
     {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
@@ -51,28 +51,28 @@ static const char hitbox_city[60][120] = {
     {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
     {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
     {"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"},
+    {"OOBBCYCBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOBBCYCBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOBBCCCBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
     {"OOBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
     {"OOBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
     {"OOBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
     {"OOBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
     {"OOBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
     {"OOBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXXXXXXXXXXXXXXXXOOOOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXXXXXXXXXXXXXXXXOOOOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXXXXXXXXXXXXXXXXOOOOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXXXXXXXXXXXXXXXXAXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
-    {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOXXXXXXXXXXXXXXXXXBBBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOXXXXXXXXXXXXXXXXXBBBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOXXXXXXXXXXXXXXXXXBBBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOXXXXXXXXXXXXXXXXXBBBBBBBBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOXXXXXXXXXXXXXXXXXBBXXXXXBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOXXXXXXXXXXXXXXXXXBBXXXXXBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOXXXXXXXXXXXXXXXXXBBXXXXXBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOXXXXXXXXXXXXXXXXXBBXOOOOBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOXXXXXXXXXXXXXXXXXXXXOOOOBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOXXXXXXXXXXXXXXXXXXXXOOOOBBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOXXXXXXXXXXXXXXXXXXXXAXXOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOXXXXXXXXXXXXXXXXXXXXXXDDDXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
+    {"OOXXXXXXXXXXXXXXXXXXXXXXDDDXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
     {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
     {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
     {"OOXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXO"},
@@ -214,8 +214,11 @@ void set_pokemon_random(game_t *game, start_t *start)
 void init_world(game_t *game, start_t *start)
 {
     sfVector2f tab = {600, 200};
+
+    game->quest = 0;
     game->pos_rect.x = 480;
     game->k = 0;
+    game->death = 0;
     game->pos_rect.y = 910;
     game->pos_ball.x = 200;
     game->pos_ball.y = 710;
@@ -250,12 +253,12 @@ void init_world(game_t *game, start_t *start)
     sfSprite_setScale(game->text_box, text_scale);
     sfSprite_setTextureRect(game->perso, game->persorect);
     if (game->count_rect == 6) {
-        game->pokemon[game->j].id = 6;
+        game->pokemon[0].id = 6;
     } else {
-        game->pokemon[game->j].id = game->count_rect + 1;
+        game->pokemon[0].id = game->count_rect + 1;
     }
-    game->pokemon[game->j].level = 5;
-    game->pokemon[game->j].hp = 0;
+    game->pokemon[0].level = 5;
+    game->pokemon[0].hp = 0;
     game->dmgrect.left = 0;
     game->dmgrect.top = 0;
     game->dmgrect.height = 25;
@@ -271,7 +274,7 @@ void is_fight(start_t *start, game_t *game)
             srand(time(NULL));
             alea = (rand() % (100));
         }
-        if (alea >= 0 && alea <= 20) {
+        if (alea >= 0 && alea <= 100) {
             start->scene = FIGHT;
             game->cbt = 0;
             set_pokemon_random(game, start);
@@ -289,27 +292,33 @@ void anim_perso(game_t *game)
     static int j = 0;
     static int k = 0;
 
+    if (hitbox_house[16 - (game->pos_y / 32)][30 - (game->pos_x / 32)] == 'B'
+    && game->map == HOUSE_START && sfKeyboard_isKeyPressed(sfKeyA) == sfTrue) {
+        for (int i = 0; i != game->j + 1; i++) {
+            game->pokemon[i].hp = 0;
+            game->death = 0;
+        }
+    }
     if (game->perso_s >= 0.07 && game->is_anim != 0 && game->map == HOUSE_START) {
         game->persorect.left += 65;
         if (i == 0) {
-            if (game->is_anim == 1 && hitbox_house[16 - (game->pos_y / 32)][29 - (game->pos_x / 32)] != 'O')
+            if (game->is_anim == 1 && hitbox_house[16 - (game->pos_y / 32)][29 - (game->pos_x / 32)] != 'O'
+            && hitbox_house[16 - (game->pos_y / 32)][29 - (game->pos_x / 32)] != 'Y')
                 k = 1;
-            if (game->is_anim == 4 && hitbox_house[17 - (game->pos_y / 32)][30 - (game->pos_x / 32)] != 'O')
+            if (game->is_anim == 4 && hitbox_house[17 - (game->pos_y / 32)][30 - (game->pos_x / 32)] != 'O'
+            && hitbox_house[17 - (game->pos_y / 32)][30 - (game->pos_x / 32)] != 'Y')
                 k = 1;
-            if (game->is_anim == 2 && hitbox_house[15 - (game->pos_y / 32)][30 - (game->pos_x / 32)] != 'O')
+            if (game->is_anim == 2 && hitbox_house[15 - (game->pos_y / 32)][30 - (game->pos_x / 32)] != 'O'
+            && hitbox_house[15 - (game->pos_y / 32)][30 - (game->pos_x / 32)] != 'Y')
                 k = 1;
-            if (game->is_anim == 3 && hitbox_house[16 - (game->pos_y / 32)][31 - (game->pos_x / 32)] != 'O')
+            if (game->is_anim == 3 && hitbox_house[16 - (game->pos_y / 32)][31 - (game->pos_x / 32)] != 'O'
+            && hitbox_house[16 - (game->pos_y / 32)][31 - (game->pos_x / 32)] != 'Y')
                 k = 1;
             if (game->is_anim == 4 && hitbox_house[17 - (game->pos_y / 32)][30 - (game->pos_x / 32)] == 'A') {
                 game->map = CITY;
                 game->pos_y = -192;
                 game->pos_x = 256;
                 game->i = 2;
-            }
-            if (hitbox_house[14 - (game->pos_y / 32)][30 - (game->pos_x / 32)] == 'B'
-            && sfKeyboard_isKeyPressed(sfKeyA == sfTrue)) {
-                for (int i = 0; i != game->j; i++)
-                    game->pokemon[game->i].hp = 0;
             }
         }
         i += 1;
@@ -333,13 +342,17 @@ void anim_perso(game_t *game)
     if (game->perso_s >= 0.07 && game->is_anim != 0 && game->map == CITY) {
         game->persorect.left += 65;
         if (i == 0) {
-            if (game->is_anim == 1 && hitbox_city[16 - (game->pos_y / 32)][29 - (game->pos_x / 32)] != 'O')
+            if (game->is_anim == 1 && hitbox_city[16 - (game->pos_y / 32)][29 - (game->pos_x / 32)] != 'O' &&
+            game->is_anim == 1 && hitbox_city[16 - (game->pos_y / 32)][29 - (game->pos_x / 32)] != 'Y')
                 j = 1;
-            if (game->is_anim == 4 && hitbox_city[17 - (game->pos_y / 32)][30 - (game->pos_x / 32)] != 'O')
+            if (game->is_anim == 4 && hitbox_city[16 - (game->pos_y / 32)][30 - (game->pos_x / 32)] != 'O' &&
+            game->is_anim == 4 && hitbox_city[17 - (game->pos_y / 32)][30 - (game->pos_x / 32)] != 'Y')
                 j = 1;
-            if (game->is_anim == 2 && hitbox_city[15 - (game->pos_y / 32)][30 - (game->pos_x / 32)] != 'O')
+            if (game->is_anim == 2 && hitbox_city[15 - (game->pos_y / 32)][30 - (game->pos_x / 32)] != 'O' &&
+            game->is_anim == 2 && hitbox_city[15 - (game->pos_y / 32)][30 - (game->pos_x / 32)] != 'Y')
                 j = 1;
-            if (game->is_anim == 3 && hitbox_city[16 - (game->pos_y / 32)][31 - (game->pos_x / 32)] != 'O')
+            if (game->is_anim == 3 && hitbox_city[16 - (game->pos_y / 32)][31 - (game->pos_x / 32)] != 'O' &&
+            game->is_anim == 3 && hitbox_city[16 - (game->pos_y / 32)][31 - (game->pos_x / 32)] != 'Y')
                 j = 1;
             if (game->is_anim == 2 && hitbox_city[16 - (game->pos_y / 32)][30 - (game->pos_x / 32)] == 'A') {
                 game->map = HOUSE_START;
@@ -399,8 +412,16 @@ void draw_perso(game_t *game, start_t *start)
 {
     if (start->scene == WORLD) {
         moove_perso(game);
+        if (hitbox_city[17 - (game->pos_y / 32)][30 - (game->pos_x / 32)] == 'C'
+        && game->map == CITY) {
+            game->alealv = 100;
+        }
+        if (hitbox_city[17 - (game->pos_y / 32)][30 - (game->pos_x / 32)] == 'D'
+        && game->map == CITY && sfKeyboard_isKeyPressed(sfKeyA)) {
+            game->stats = 6;
+        }
     }
-    if (start->scene == WORLD || start->scene == MENU) {
+    if (start->scene == WORLD || start->scene == MENU ||start->scene == BOSS || start->scene == QUETE) {
         sfRenderWindow_drawSprite(start->my_rpg, game->perso, NULL);
     }
 }

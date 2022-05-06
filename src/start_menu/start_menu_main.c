@@ -74,7 +74,7 @@ int init_start(start_t *start, game_t *game)
     game->stats = 0;
     game->status = 0;
     game->map = HOUSE_START;
-    start->my_rpg = sfRenderWindow_create(mode, "my_rpg", sfClose | sfFullscreen, NULL);
+    start->my_rpg = sfRenderWindow_create(mode, "my_rpg", sfClose, NULL);
     start->scene = START_MENU;
     start->saves->load_save = 0;
     if (create_scene_start(start) == 84)

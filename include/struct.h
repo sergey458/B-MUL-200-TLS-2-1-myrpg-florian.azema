@@ -20,6 +20,8 @@
         WORLD,
         MENU,
         FIGHT,
+        BOSS,
+        QUETE,
     };
     enum start_status_s {
         PROF,
@@ -112,6 +114,7 @@
         sfSprite *sal;
         sfTexture *texture_sal;
         sfSprite *menu;
+        int death;
         sfIntRect menurect;
         sfTexture *texture_menu;
         sfSprite *chen;
@@ -132,6 +135,7 @@
         float ally_dmg;
         float enemy_dmg;
         int j;
+        int quest;
         int count_rect;
         int load;
         int k;
