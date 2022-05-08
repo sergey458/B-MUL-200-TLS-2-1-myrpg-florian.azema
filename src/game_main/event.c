@@ -91,9 +91,21 @@ void manage_event2(start_t *start, game_t *game, sfEvent event)
 void manage_event(start_t *start, game_t *game)
 {
     sfEvent event;
+    sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(start->my_rpg);
     memset(&event, 0, sizeof(sfEvent));
 
     while (sfRenderWindow_pollEvent(start->my_rpg, &event)) {
+        if (mouse_pos.x >= 0 && mouse_pos.x <= 150
+        && mouse_pos.y >= 0 && mouse_pos.y <= 150
+        && sfMouse_isButtonPressed(sfMouseLeft) == sfTrue
+        && start->scene == START_MENU && event.type == sfEvtMouseButtonPressed) {
+            sfRenderWindow_close(start->my_rpg);
+        }
+        if (start->scene == HTP && mouse_pos.x >= 0 && mouse_pos.x <= 450
+        && mouse_pos.y >= 0 && mouse_pos.y <= 200
+        && sfMouse_isButtonPressed(sfMouseLeft) == sfTrue && event.type == sfEvtMouseButtonPressed) {
+            start->scene = START_MENU;
+        }
         if ((event.type == sfEvtMouseButtonPressed || event.type == sfEvtKeyPressed)
         && start->scene == START_MENU)
             is_button_pressed(start);

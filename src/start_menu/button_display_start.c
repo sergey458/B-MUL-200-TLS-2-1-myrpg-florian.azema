@@ -32,6 +32,11 @@ void glow_prev_next(start_t *start)
         sfSprite_setPosition(start->buttons->button_start, next_pos);
         sfRenderWindow_drawSprite(start->my_rpg, start->buttons->button_start, NULL);
     }
+    if (mouse_pos.x >= 1720 && mouse_pos.x <= 1920
+    && mouse_pos.y >= 0 && mouse_pos.y <= 150
+    && sfMouse_isButtonPressed(sfMouseLeft) == sfTrue) {
+        start->scene = HTP;
+    }
 }
 
 void glow_start(start_t *start)

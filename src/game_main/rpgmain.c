@@ -91,7 +91,13 @@ void menu_detect(game_t *game, start_t *start)
     sfVector2f pos_equipe = {1300, 463};
     sfVector2f pos_menu = {1485, 463};
     sfVector2f postext = {300, 900};
+    sfVector2f pos_fin = {500, 300};
 
+    if (start->scene == FIN) {
+        sfText_setString(game->name_text, "Bravo tu as fini le jeu !!!!");
+        sfText_setPosition(game->name_text, pos_fin);
+        sfRenderWindow_drawText(start->my_rpg, game->name_text, NULL);
+    }
     if (start->scene == MENU && game->cbt != SWAP) {
         if (sfKeyboard_isKeyPressed(sfKeyLeft) == sfTrue)
             button_pos.x = 1283;
@@ -307,6 +313,9 @@ void fight_start(game_t *game, start_t *start)
         if (game->ally_dmg - (game->alealv * 10 + 100) >= 0) {
             start->scene = WORLD;
             game->pokemon[game->k].level += 3;
+        }
+        if (game->ally_dmg - (game->alealv * 10 + 100) >= 0 && game->alealv >= 50) {
+            start->scene = FIN;
         }
     }
     if (start->scene == FIGHT && game->cbt == CAPTURE) {

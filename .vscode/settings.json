@@ -4,6 +4,7 @@
         "stat.h": "c",
         "typeinfo": "c",
         "rpg.h": "c",
-        "my.h": "c"
+        "my.h": "c",
+        "graphics.h": "c"
     }
 }

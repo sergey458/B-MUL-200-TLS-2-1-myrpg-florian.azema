@@ -73,6 +73,7 @@ int init_start(start_t *start, game_t *game)
     game->count_rect = 0;
     game->stats = 0;
     game->status = 0;
+    create_sprite("assets/help.jpg", &start->help, &start->texture_help, NULL);
     game->map = HOUSE_START;
     start->my_rpg = sfRenderWindow_create(mode, "my_rpg", sfClose, NULL);
     start->scene = START_MENU;
@@ -89,6 +90,8 @@ void handle_start_menu(start_t *start)
         button_display(start);
         sfRenderWindow_drawText(start->my_rpg, start->saves->saveText, NULL);
     }
+    if (start->scene == HTP)
+        sfRenderWindow_drawSprite(start->my_rpg, start->help, NULL);
     if (start->scene == NEW_GAME_START) {
         sfRenderWindow_drawSprite(start->my_rpg, start->menu_background, NULL);
         do_parralax_cloud_bird(start);

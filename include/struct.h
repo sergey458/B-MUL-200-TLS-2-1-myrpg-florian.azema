@@ -15,6 +15,7 @@
     enum game_scene_s {
         START_MENU,
         START_GAME,
+        HTP,
         NEW_GAME_NAME,
         NEW_GAME_START,
         WORLD,
@@ -22,6 +23,7 @@
         FIGHT,
         BOSS,
         QUETE,
+        FIN,
     };
     enum start_status_s {
         PROF,
@@ -77,6 +79,8 @@
         sfRenderWindow *my_rpg;
         sfTexture *texture_menu_background;
         sfSprite *menu_background;
+        sfTexture *texture_help;
+        sfSprite *help;
         birds_t *birds;
         clouds_t *clouds;
         buttons_t *buttons;
