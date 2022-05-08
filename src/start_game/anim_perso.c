@@ -109,7 +109,7 @@ void draw_pokemon(game_t *game, sfVector2f pos2, int id, sfVector2f pos)
         game->pokerec.top = 500;
     }
     if (id == 3) {
-        sfText_setString(game->name_text, "Dracofeuj");
+        sfText_setString(game->name_text, "Dracofeutre");
         game->pokerec.left = 0;
         game->pokerec.top = 1000;
     }
@@ -124,17 +124,17 @@ void draw_pokemon(game_t *game, sfVector2f pos2, int id, sfVector2f pos)
         game->pokerec.top = 1000;
     }
     if (id == 6) {
-        sfText_setString(game->name_text, "Bulbizarabe");
+        sfText_setString(game->name_text, "Bulbizarbi");
         game->pokerec.left = 1000;
         game->pokerec.top = 0;
     }
     if (id == 7) {
-        sfText_setString(game->name_text, "Herbizarabe");
+        sfText_setString(game->name_text, "Herbebizare");
         game->pokerec.left = 1000;
         game->pokerec.top = 500;
     }
     if (id == 8) {
-        sfText_setString(game->name_text, "Florizarabe");
+        sfText_setString(game->name_text, "Florizarbi");
         game->pokerec.left = 1000;
         game->pokerec.top = 1000;
     }
@@ -164,17 +164,17 @@ void draw_pokemon(game_t *game, sfVector2f pos2, int id, sfVector2f pos)
         game->pokerec.top = 500;
     }
     if (id == 14) {
-        sfText_setString(game->name_text, "Kippachu");
+        sfText_setString(game->name_text, "Pickachuck");
         game->pokerec.left = 2500;
         game->pokerec.top = 0;
     }
     if (id == 15) {
-        sfText_setString(game->name_text, "Gaylise");
+        sfText_setString(game->name_text, "Lapyroman");
         game->pokerec.left = 3000;
         game->pokerec.top = 0;
     }
     if (id == 16) {
-        sfText_setString(game->name_text, "Bekipansexuel");
+        sfText_setString(game->name_text, "Mr_Meme");
         game->pokerec.left = 3000;
         game->pokerec.top = 500;
     }
@@ -194,7 +194,7 @@ void draw_pokemon(game_t *game, sfVector2f pos2, int id, sfVector2f pos)
         game->pokerec.top = 500;
     }
     if (id == 20) {
-        sfText_setString(game->name_text, "Sabeurette");
+        sfText_setString(game->name_text, "Ratatata");
         game->pokerec.left = 4500;
         game->pokerec.top = 0;
     }
